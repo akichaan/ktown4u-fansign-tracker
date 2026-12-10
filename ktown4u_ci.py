@@ -186,18 +186,25 @@ EP_Q = ("query eventProductsV2($request: EventProductsRequest!){ "
         "eventProductsV2(request:$request){ groups{ groupName products{ name sales } } } }")
 
 
+_VIDEO_KW = ("Video Call", "영상통화", "映像通話", "视频通话", "視頻通話", "ビデオ通話")
+_OFFLINE_KW = ("Off-Line", "Off-line", "대면", "対面", "對面", "线下", "線下")
+
+
 def member_of(name):
     name = name or ""
     m = re.search(r"\(([^)]+)\)", name)
-    if "Video Call" in name:
-        return "VideoCall·" + (m.group(1) if m else "?")
-    if "Off-Line" in name or "Off-line" in name:
-        return "OffLine"
+    mem = m.group(1) if m else None
+    if mem:
+        mem = (KCFG.get("memberAliases") or {}).get(mem, mem)
+    if any(k in name for k in _VIDEO_KW):
+        return "VideoCall·" + (mem if mem else "?")
+    if any(k in name for k in _OFFLINE_KW):
+        return ("OffLine·" + mem) if mem else "OffLine"
     return name[:24]
 
 
-def fetch_agg(eno):
-    d = _gql("eventProductsV2", EP_Q, {"request": {"eventNo": int(eno), "shopNo": SHOP}})
+def fetch_agg_shop(eno, shop):
+    d = _gql("eventProductsV2", EP_Q, {"request": {"eventNo": int(eno), "shopNo": int(shop)}})
     if d.get("errors"):
         raise RuntimeError(d["errors"][0].get("message", "error"))
     agg = {}
@@ -206,6 +213,23 @@ def fetch_agg(eno):
         for p in grp.get("products", []):
             k = member_of(p.get("name"))
             agg[k] = agg.get(k, 0) + (p.get("sales") or 0)
+    return agg
+
+
+# eventNo(str) -> [(shopNo, eventNo), ...] 4ストア分の兄弟イベント(設定の siblings から構築)
+_EVENT_SHOPS = {}
+
+
+def fetch_agg(eno):
+    pairs = _EVENT_SHOPS.get(str(eno))
+    if not pairs:
+        return fetch_agg_shop(eno, SHOP)
+    agg = {}
+    for shop, e2 in pairs:
+        sub = fetch_agg_shop(e2, shop)
+        for k, v in sub.items():
+            if k.startswith("VideoCall") or k.startswith("OffLine"):
+                agg[k] = agg.get(k, 0) + v
     return agg
 
 
@@ -555,7 +579,18 @@ def refresh_discovery_and_index():
     if discovered:
         _DISCOVERED = discovered
     auto = KCFG.get("autoTrackOpenFansign", True)
-    extra = [str(e) for e in KCFG.get("extraEvents", [])]
+    extra = []
+    _EVENT_SHOPS.clear()
+    for e in KCFG.get("extraEvents", []):
+        if isinstance(e, dict):
+            base = str(e.get("eventNo"))
+            pairs = [(SHOP, int(base))]
+            for sh, e2 in (e.get("siblings") or {}).items():
+                pairs.append((int(sh), int(e2)))
+            _EVENT_SHOPS[base] = pairs
+            extra.append(base)
+        else:
+            extra.append(str(e))
     tracked = set(extra)
     if auto:
         tracked |= {d["eventNo"] for d in (_DISCOVERED) if d["live"]}
