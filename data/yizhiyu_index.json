@@ -1,0 +1,20 @@
+{
+ "updatedAt": "2026-12-10T09:24:37+00:00",
+ "platform": {
+  "id": "yizhiyu",
+  "name": "Yizhiyu (一直娱 withfans)",
+  "supported": true,
+  "events": [
+   {
+    "eventNo": "yizhiyu_tws_tous_foshan2_offline",
+    "title": "TWS [TO US] 佛山 2nd 対面サイン会",
+    "platform": "yizhiyu",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
+    "hasSummary": false
+   }
+  ]
+ }
+}
