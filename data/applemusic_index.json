@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10T09:17:16+00:00",
+ "updatedAt": "2026-12-10T09:20:01+00:00",
  "platform": {
   "id": "applemusic",
   "name": "Apple Music (en.applemusic.co.kr)",
@@ -23,6 +23,36 @@
     "tracked": true,
     "total": 0,
     "members": 1,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "applemusic_ourbirthday_1226_videocall",
+    "title": "[12/26 영상통화] OURBIRTHDAY (아워벌스데이) - 1st Single Album [Our Birthday] PHOTOBOOK VER.",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "applemusic_ourbirthday_1226_offline",
+    "title": "[12/26 대면 팬사인회] OURBIRTHDAY (아워벌스데이) - 1st Single Album [Our Birthday] PHOTOBOOK VER.",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "applemusic_ourbirthday_1226_diy",
+    "title": "[12/26 DIY 무드등 만들기] OURBIRTHDAY (아워벌스데이) - 1st Single Album [Our Birthday] PHOTOBOOK VER.",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 7,
     "hasSummary": false
    }
   ]
