@@ -1,0 +1,20 @@
+{
+ "updatedAt": "2026-12-10T08:49:25+00:00",
+ "platform": {
+  "id": "starriver",
+  "name": "StarRiver (星河集美)",
+  "supported": true,
+  "events": [
+   {
+    "eventNo": "starriver_modyssey_shanghai3_groupd",
+    "title": "(Group D) MODYSSEY - Mini Series 1 [2.Multitude: How We Bloom] Shanghai Off-Line Signature Meeting 3.0",
+    "platform": "starriver",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 8,
+    "hasSummary": false
+   }
+  ]
+ }
+}
