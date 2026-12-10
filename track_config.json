@@ -9,12 +9,23 @@
   "shopNo": 164,
   "autoTrackOpenFansign": false,
   "extraEvents": [
-   44703176
+   {
+    "eventNo": 44703176,
+    "siblings": {
+     "174": 44703105,
+     "197": 44703179,
+     "198": 44703182
+    }
+   }
   ],
   "goods": [],
   "excludeEvents": [
    "44553792"
-  ]
+  ],
+  "memberAliases": {
+   "카이": "KAI",
+   "세훈": "SEHUN"
+  }
  },
  "analysis": {
   "slots": 30,
