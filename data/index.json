@@ -1,11 +1,20 @@
 {
- "updatedAt": "2026-12-10T06:21:35+00:00",
+ "updatedAt": "2026-12-10T07:37:57+00:00",
  "platforms": [
   {
    "id": "ktown4u",
    "name": "Ktown4u",
    "supported": true,
    "events": [
+    {
+     "eventNo": "44703176",
+     "title": "EXO-KASE ",
+     "status": "live",
+     "tracked": true,
+     "hasSummary": false,
+     "total": 0,
+     "members": 2
+    },
     {
      "eventNo": "44638580",
      "title": "AMPERS&ONE",
@@ -14,7 +23,7 @@
      "end": "2026-12-11 00:00:00.0",
      "autofound": true,
      "status": "live",
-     "tracked": true,
+     "tracked": false,
      "hasSummary": false,
      "total": 6047,
      "members": 17
