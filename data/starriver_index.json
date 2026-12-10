@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10T09:40:29+00:00",
+ "updatedAt": "2026-12-10T09:42:09+00:00",
  "platform": {
   "id": "starriver",
   "name": "StarRiver (星河集美)",
@@ -13,6 +13,16 @@
     "tracked": true,
     "total": 0,
     "members": 8,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "starriver_ourbirthday_videocall9",
+    "title": "OURBIRTHDAY - 1st Single Album [Our Birthday] Video Call Event 9.0 (Group)",
+    "platform": "starriver",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 2,
     "hasSummary": false
    }
   ]
