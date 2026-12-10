@@ -52,6 +52,14 @@ RUN_SECONDS = int(os.environ.get("RUN_SECONDS", CFG.get("runSeconds", 1500)))
 COMMIT_EVERY = int(os.environ.get("COMMIT_EVERY", CFG.get("commitEvery", 60)))
 DISCOVER_EVERY = int(os.environ.get("DISCOVER_EVERY", CFG.get("discoverEvery", 300)))
 FANME_EVERY = int(os.environ.get("FANME_EVERY", CFG.get("fanmeEvery", 10)))  # fanme 抓取间隔(秒)
+APPLEMUSIC_EVERY = int(os.environ.get("APPLEMUSIC_EVERY", CFG.get("applemusicEvery", 60)))  # applemusic 抓取间隔(秒,商品页较大默认60)
+STARRIVER_EVERY = int(os.environ.get("STARRIVER_EVERY", CFG.get("starriverEvery", 60)))  # starriver 抓取间隔(秒)
+MUSICART_EVERY = int(os.environ.get("MUSICART_EVERY", CFG.get("musicartEvery", 60)))  # musicart 抓取间隔(秒)
+YIZHIYU_EVERY = int(os.environ.get("YIZHIYU_EVERY", CFG.get("yizhiyuEvery", 60)))  # yizhiyu 抓取间隔(秒)
+NOVERA_EVERY = int(os.environ.get("NOVERA_EVERY", CFG.get("noveraEvery", 10)))  # novera 抓取间隔(秒,库存型)
+WEIDIAN_EVERY = int(os.environ.get("WEIDIAN_EVERY", CFG.get("weidianEvery", 10)))  # weidian 抓取间隔(秒,销量型优先)
+KPOPNARA_EVERY = int(os.environ.get("KPOPNARA_EVERY", CFG.get("kpopnaraEvery", 10)))  # kpopnara 抓取间隔(秒,库存型)
+BEATROAD_EVERY = int(os.environ.get("BEATROAD_EVERY", CFG.get("beatroadEvery", 10)))  # beatroad 抓取间隔(秒,库存型)
 GOODS_EVERY = int(os.environ.get("GOODS_EVERY", CFG.get("goodsEvery", 20)))   # k4应募/showcase 抓取间隔(秒)
 NOCOMMIT = os.environ.get("NOCOMMIT") == "1"
 DATADIR = "data"
@@ -72,7 +80,7 @@ except Exception:
 _STOP = False
 _IO_LOCK = threading.Lock()  # 串行化 fanme 线程写文件 vs commit_push 的 git 重写工作区
 _LAST_PROGRESS = time.time()  # 主循环上次推进时间(看门狗用)
-WATCHDOG_SEC = 300            # 主循环超过这么久没进展 -> 判定卡死,强制接力+退出
+WATCHDOG_SEC = 900            # 主循环超过这么久没进展 -> 判定卡死,强制接力+退出(2026-12-10: 300->900,慢API时误杀防止)
 
 
 _FLUSH_T = None   # 收到取消信号后的存档线程
@@ -113,7 +121,11 @@ def _gql(op, query, variables, retries=25):
         "Content-Type": "application/json", "Origin": "https://www.ktown4u.com",
         "Referer": "https://www.ktown4u.com/", "User-Agent": "Mozilla/5.0"})
     d = {}
+    _t0 = time.time()
     for _ in range(retries):
+        if time.time() - _t0 > 90:   # 2026-12-10: 整体预算90秒,API无响应时快速失败,别拖死主循环
+            print("gql 预算超时,返回已有结果")
+            break
         with urllib.request.urlopen(req, timeout=20, context=_CTX) as r:
             d = json.loads(r.read())
         if any(e.get("extensions", {}).get("code") == "CACHE_LOADING" for e in (d.get("errors") or [])):
@@ -580,6 +592,118 @@ def _fanme_thread():
             time.sleep(0.5)
 
 
+def _applemusic_thread():
+    """applemusic 独立线程:每 APPLEMUSIC_EVERY 秒抓一次(商品页 ~600KB 较重,默认60秒)。"""
+    import applemusic_ci
+    while not _STOP:
+        t0 = time.time()
+        try:
+            with _IO_LOCK:    # 与 commit_push 互斥
+                applemusic_ci.main()   # 写 track_applemusic_*.csv + applemusic_index.json
+        except Exception as e:
+            print("applemusic 抓取出错:", e)
+        while not _STOP and time.time() - t0 < APPLEMUSIC_EVERY:
+            time.sleep(0.5)
+
+
+def _starriver_thread():
+    """starriver 独立线程:每 STARRIVER_EVERY 秒抓一次(库存型,默认60秒)。"""
+    import starriver_ci
+    while not _STOP:
+        t0 = time.time()
+        try:
+            with _IO_LOCK:    # 与 commit_push 互斥
+                starriver_ci.main()   # 写 track_starriver_*.csv + starriver_index.json
+        except Exception as e:
+            print("starriver 抓取出错:", e)
+        while not _STOP and time.time() - t0 < STARRIVER_EVERY:
+            time.sleep(0.5)
+
+
+def _musicart_thread():
+    """musicart 独立线程:每 MUSICART_EVERY 秒抓一次(库存型,默认60秒)。"""
+    import musicart_ci
+    while not _STOP:
+        t0 = time.time()
+        try:
+            with _IO_LOCK:    # 与 commit_push 互斥
+                musicart_ci.main()   # 写 track_musicart_*.csv + musicart_index.json
+        except Exception as e:
+            print("musicart 抓取出错:", e)
+        while not _STOP and time.time() - t0 < MUSICART_EVERY:
+            time.sleep(0.5)
+
+
+def _yizhiyu_thread():
+    """yizhiyu 独立线程:每 YIZHIYU_EVERY 秒抓一次(库存型,默认60秒)。"""
+    import yizhiyu_ci
+    while not _STOP:
+        t0 = time.time()
+        try:
+            with _IO_LOCK:    # 与 commit_push 互斥
+                yizhiyu_ci.main()   # 写 track_yizhiyu_*.csv + yizhiyu_index.json
+        except Exception as e:
+            print("yizhiyu 抓取出错:", e)
+        while not _STOP and time.time() - t0 < YIZHIYU_EVERY:
+            time.sleep(0.5)
+
+
+def _novera_thread():
+    """novera 独立线程:每 NOVERA_EVERY 秒抓一次(库存型,默认10秒)。"""
+    import novera_ci
+    while not _STOP:
+        t0 = time.time()
+        try:
+            with _IO_LOCK:    # 与 commit_push 互斥
+                novera_ci.main()   # 写 track_novera_*.csv + novera_index.json
+        except Exception as e:
+            print("novera 抓取出错:", e)
+        while not _STOP and time.time() - t0 < NOVERA_EVERY:
+            time.sleep(0.5)
+
+
+def _weidian_thread():
+    """weidian 独立线程:每 WEIDIAN_EVERY 秒抓一次(销量型优先,默认10秒)。"""
+    import weidian_ci
+    while not _STOP:
+        t0 = time.time()
+        try:
+            with _IO_LOCK:    # 与 commit_push 互斥
+                weidian_ci.main()   # 写 track_weidian_*.csv + weidian_index.json
+        except Exception as e:
+            print("weidian 抓取出错:", e)
+        while not _STOP and time.time() - t0 < WEIDIAN_EVERY:
+            time.sleep(0.5)
+
+
+def _kpopnara_thread():
+    """kpopnara 独立线程:每 KPOPNARA_EVERY 秒抓一次(库存型,默认10秒)。"""
+    import kpopnara_ci
+    while not _STOP:
+        t0 = time.time()
+        try:
+            with _IO_LOCK:    # 与 commit_push 互斥
+                kpopnara_ci.main()   # 写 track_kpopnara_*.csv + kpopnara_index.json
+        except Exception as e:
+            print("kpopnara 抓取出错:", e)
+        while not _STOP and time.time() - t0 < KPOPNARA_EVERY:
+            time.sleep(0.5)
+
+
+def _beatroad_thread():
+    """beatroad 独立线程:每 BEATROAD_EVERY 秒抓一次(库存型,默认10秒)。"""
+    import beatroad_ci
+    while not _STOP:
+        t0 = time.time()
+        try:
+            with _IO_LOCK:    # 与 commit_push 互斥
+                beatroad_ci.main()   # 写 track_beatroad_*.csv + beatroad_index.json
+        except Exception as e:
+            print("beatroad 抓取出错:", e)
+        while not _STOP and time.time() - t0 < BEATROAD_EVERY:
+            time.sleep(0.5)
+
+
 def _goods_thread():
     """k4 应募/showcase 独立线程:每 GOODS_EVERY 秒抓一次(商品页209KB较重,默认20s),
     不受 k4 主循环 CACHE_LOADING(~75s/轮)阻塞。"""
@@ -612,6 +736,14 @@ def main():
     ft = threading.Thread(target=_fanme_thread, daemon=True)
     ft.start()
     threading.Thread(target=_goods_thread, daemon=True).start()  # k4 应募/showcase 独立快抓
+    threading.Thread(target=_applemusic_thread, daemon=True).start()  # applemusic 独立抓取
+    threading.Thread(target=_starriver_thread, daemon=True).start()  # starriver 独立抓取
+    threading.Thread(target=_musicart_thread, daemon=True).start()  # musicart 独立抓取
+    threading.Thread(target=_yizhiyu_thread, daemon=True).start()  # yizhiyu 独立抓取
+    threading.Thread(target=_novera_thread, daemon=True).start()  # novera 独立抓取
+    threading.Thread(target=_weidian_thread, daemon=True).start()  # weidian 独立抓取
+    threading.Thread(target=_kpopnara_thread, daemon=True).start()  # kpopnara 独立抓取
+    threading.Thread(target=_beatroad_thread, daemon=True).start()  # beatroad 独立抓取
     while time.time() < end and not _STOP:
         _LAST_PROGRESS = time.time()   # 每轮开始打点,告诉看门狗主循环还活着
         ts = datetime.now(BJ).isoformat(timespec="seconds")  # 北京时间记录
