@@ -53,31 +53,46 @@
   "discoverPages": 3,
   "events": [
    {
-    "id": "applemusic_lun8_1219_videocall",
-    "name": "[12/19 영상통화] 루네이트 (LUN8) - 4TH MINI ALBUM [Off the Grid]",
+    "id": "applemusic_lun8_1224_videocall",
+    "name": "[12/24 영상통화] 루네이트 (LUN8) - 4TH MINI ALBUM [Off the Grid]",
     "products": [
      {
-      "pid": 125569,
-      "label": "준우 영상통화"
+      "pid": 125899,
+      "label": "이안 영상통화"
      },
      {
-      "pid": 125572,
-      "label": "진수 영상통화"
+      "pid": 125902,
+      "label": "타쿠마 영상통화"
      },
      {
-      "pid": 125575,
-      "label": "카엘 영상통화"
-     },
-     {
-      "pid": 125578,
+      "pid": 125905,
       "label": "유우마 영상통화"
      },
      {
-      "pid": 125581,
-      "label": "이안 영상통화"
+      "pid": 125908,
+      "label": "진수 영상통화"
+     },
+     {
+      "pid": 125911,
+      "label": "카엘 영상통화"
+     },
+     {
+      "pid": 125914,
+      "label": "준우 영상통화"
      }
     ],
-    "end": "2026-12-19 23:59"
+    "end": "2026-12-24 23:59"
+   },
+   {
+    "id": "applemusic_lun8_1224_offline",
+    "name": "[12/24 대면 팬사인회] 루네이트 (LUN8) - 4TH MINI ALBUM [Off the Grid]",
+    "products": [
+     {
+      "pid": 125878,
+      "label": "대면 팬사인회"
+     }
+    ],
+    "end": "2026-12-24 23:59"
    }
   ]
  },
