@@ -293,7 +293,41 @@
   },
   "beatroad": {
     "_note": "Beatroad(beatroad.co.kr, Cafe24)库存型:商品页(detail.html?product_no=)埋め込みの Cafe24 option_stock_data(选项组合别 stock_number)を追跡。use_stock_original='T'(在庫管理ON)の组合だけが対象で、在庫フィールドの無い通常商品は自動スキップ。sales = cap(见过的最大库存) − 当前库存。MEMBER 选项がある回は成员别に分かれるが、全组合の在庫が完全一致する場合は共享プールとみなし団体1行にフォールバック。productNo は商品页 URL の数字。",
-    "events": []
+    "events": [
+      {
+        "id": "beatroad_82major_heat_fansign3",
+        "name": "82MAJOR [HEAT] Beatroad 対面 3차",
+        "products": [
+          {
+            "productNo": 12131,
+            "label": "82MAJOR 対面"
+          }
+        ],
+        "end": "2026-12-15 23:59"
+      },
+      {
+        "id": "beatroad_82major_heat_videocall3",
+        "name": "82MAJOR [HEAT] Beatroad ヨントン 3차",
+        "products": [
+          {
+            "productNo": 12132,
+            "label": "82MAJOR ヨントン"
+          }
+        ],
+        "end": "2026-12-15 23:59"
+      },
+      {
+        "id": "beatroad_82major_heat_photo3",
+        "name": "82MAJOR [HEAT] Beatroad 1:1フォト 3차",
+        "products": [
+          {
+            "productNo": 12133,
+            "label": "82MAJOR フォト"
+          }
+        ],
+        "end": "2026-12-15 23:59"
+      }
+    ]
   },
   "musicplantEvery": 60,
   "musicplant": {
