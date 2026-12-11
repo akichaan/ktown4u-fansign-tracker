@@ -194,6 +194,66 @@
           }
         ],
         "end": "2026-12-12 23:59"
+      },
+      {
+        "id": "starriver_modyssey_shanghai4_groupab",
+        "name": "(Group A/B) MODYSSEY Shanghai 4.0 対面",
+        "products": [
+          {
+            "goodsId": "731445445691486209",
+            "label": "団体 (Korea Address)"
+          },
+          {
+            "goodsId": "731444976810242049",
+            "label": "団体 (Mainland Address)"
+          }
+        ],
+        "end": "2026-12-14 23:59"
+      },
+      {
+        "id": "starriver_modyssey_shanghai4_groupc",
+        "name": "(Group C) MODYSSEY Shanghai 4.0 7V1 Photo",
+        "products": [
+          {
+            "goodsId": "731446308594036737",
+            "label": "団体 (Korea Address)"
+          },
+          {
+            "goodsId": "731445944444555265",
+            "label": "団体 (Mainland Address)"
+          }
+        ],
+        "end": "2026-12-14 23:59"
+      },
+      {
+        "id": "starriver_modyssey_shanghai4_groupd",
+        "name": "(Group D) MODYSSEY Shanghai 4.0 1V1 Photo",
+        "products": [
+          {
+            "goodsId": "731447461322993665",
+            "label": "団体 (Korea Address)"
+          },
+          {
+            "goodsId": "731446861474598913",
+            "label": "団体 (Mainland Address)"
+          }
+        ],
+        "end": "2026-12-14 23:59"
+      },
+      {
+        "id": "starriver_modyssey_shanghai4_groupe",
+        "name": "(Group E) MODYSSEY Shanghai 4.0 1V1 Tea Party",
+        "products": [
+          {
+            "goodsId": "731448529842900992",
+            "label": "団体 (Korea Address)"
+          },
+          {
+            "goodsId": "731448144663187456",
+            "label": "団体 (Mainland Address)"
+          }
+        ],
+        "end": "2026-12-14 23:59"
       }
     ]
   },
