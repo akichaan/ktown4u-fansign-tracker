@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-11T04:33:45+00:00",
+ "updatedAt": "2026-12-11T04:48:11+00:00",
  "platform": {
   "id": "yizhiyu",
   "name": "Yizhiyu (一直娱 withfans)",
@@ -13,6 +13,16 @@
     "tracked": true,
     "total": 0,
     "members": 1,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "yizhiyu_tws_tous_videocall7",
+    "title": "TWS [TO US] 一直娱 第7场 ヨントン",
+    "platform": "yizhiyu",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 6,
     "hasSummary": false
    }
   ]
