@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-11T06:17:54+00:00",
+ "updatedAt": "2026-12-11T06:27:12+00:00",
  "platform": {
   "id": "starriver",
   "name": "StarRiver (星河集美)",
@@ -18,6 +18,46 @@
    {
     "eventNo": "starriver_ourbirthday_videocall9",
     "title": "OURBIRTHDAY - 1st Single Album [Our Birthday] Video Call Event 9.0 (Group)",
+    "platform": "starriver",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 2,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "starriver_modyssey_shanghai4_groupab",
+    "title": "(Group A/B) MODYSSEY Shanghai 4.0 対面",
+    "platform": "starriver",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 2,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "starriver_modyssey_shanghai4_groupc",
+    "title": "(Group C) MODYSSEY Shanghai 4.0 7V1 Photo",
+    "platform": "starriver",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 2,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "starriver_modyssey_shanghai4_groupd",
+    "title": "(Group D) MODYSSEY Shanghai 4.0 1V1 Photo",
+    "platform": "starriver",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 2,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "starriver_modyssey_shanghai4_groupe",
+    "title": "(Group E) MODYSSEY Shanghai 4.0 1V1 Tea Party",
     "platform": "starriver",
     "status": "live",
     "tracked": true,
