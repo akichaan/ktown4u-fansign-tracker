@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-11T05:03:20+00:00",
+ "updatedAt": "2026-12-11T05:06:33+00:00",
  "platform": {
   "id": "yizhiyu",
   "name": "Yizhiyu (一直娱 withfans)",
@@ -18,6 +18,16 @@
    {
     "eventNo": "yizhiyu_tws_tous_videocall7",
     "title": "TWS [TO US] 一直娱 第7场 ヨントン",
+    "platform": "yizhiyu",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 6,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "yizhiyu_p1harmony_blowup_videocall2",
+    "title": "P1Harmony [BLOW UP] 一直娱 第2场 ヨントン",
     "platform": "yizhiyu",
     "status": "live",
     "tracked": true,
