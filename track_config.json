@@ -232,5 +232,24 @@
  "beatroad": {
   "_note": "Beatroad(beatroad.co.kr, Cafe24)库存型:商品页(detail.html?product_no=)埋め込みの Cafe24 option_stock_data(选项组合别 stock_number)を追跡。use_stock_original='T'(在庫管理ON)の组合だけが対象で、在庫フィールドの無い通常商品は自動スキップ。sales = cap(见过的最大库存) − 当前库存。MEMBER 选项がある回は成员别に分かれるが、全组合の在庫が完全一致する場合は共享プールとみなし団体1行にフォールバック。productNo は商品页 URL の数字。",
   "events": []
+ },
+ "musicplantEvery": 60,
+ "musicplant": {
+  "_note": "MusicPlant グローバル(musicplant.co JP / musicplant.cn CN は同一xidでsell_count共有)商品ページ内JSONのsell_countを追跡。韓国サイト(www.musicplant.co.kr)は別カタログで数字なし=下限。オプション選択式の回は商品全体の合計になる可能性あり。",
+  "countField": "sell_count",
+  "autoDiscover": false,
+  "events": [
+   {
+    "id": "musicplant_wendy_0102_event",
+    "name": "[1/2 Event] WENDY - Gleam Hour (Video Call/Offline option)",
+    "products": [
+     {
+      "pid": 23704,
+      "label": "WENDY 1/2 Event"
+     }
+    ],
+    "end": "2027-01-02 23:59"
+   }
+  ]
  }
 }
