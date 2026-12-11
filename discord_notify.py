@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Discord通知: data/track_*.csv の直近の動き(delta!=0)をまとめてWebhookへ送る。
+"""Discord通知(本格版): data/track_*.csv の動き(delta!=0)をWebhookへ送る。
 
-- 環境変数 DISCORD_WEBHOOK_URL が未設定なら何もせず正常終了する。
-- 動きがなければ何も送らない(無音)。
-- 既定の遡り窓は35分(30分ごとの定期実行を想定)。引数で分を指定可能。
+- 前回どこまで通知したかを data/discord_state.json に記録し、
+  (前回時刻, 今回時刻] の動きだけを送る。重複なし・取りこぼしなし。
+- GitHubの定期実行が遅れたり飛んだりしても、次回実行でまとめて拾う。
+- 遡り上限は24時間(初回や長期停止時に古い動きを大量送信しないため)。
+- 環境変数 DISCORD_WEBHOOK_URL が未設定なら何もせず、状態も進めない。
+- 送信に失敗したら状態を進めない(次回再送)。
+- 状態ファイルのコミットはワークフロー側(discord-notify.yml)が行う。
 """
 import csv
 import glob
@@ -14,13 +18,15 @@ import urllib.request
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
-WINDOW_MIN = int(sys.argv[1]) if len(sys.argv) > 1 else 35
+STATE_PATH = os.path.join("data", "discord_state.json")
+MAX_LOOKBACK = timedelta(hours=24)
 JST = timezone(timedelta(hours=9))
 
 SHOP_LABELS = [
     ("track_starriver_", "StarRiver"),
     ("track_yizhiyu_", "一直娱"),
     ("track_applemusic_", "Apple Music"),
+    ("track_musicplant_", "MusicPlant"),
     ("track_beatroad_", "Beatroad"),
     ("track_musicart_", "MusicArt"),
     ("track_novera_", "NOVERA"),
@@ -42,6 +48,24 @@ def label_for(path):
     return name[:-4].replace("_", " ")
 
 
+def load_state(now):
+    """前回通知済み時刻を返す。無ければ直近35分だけ(初回)。"""
+    try:
+        with open(STATE_PATH, encoding="utf-8") as f:
+            t = datetime.fromisoformat(json.load(f)["notified_until"])
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=timezone.utc)
+        return max(t, now - MAX_LOOKBACK)
+    except Exception:
+        return now - timedelta(minutes=35)
+
+
+def save_state(now):
+    os.makedirs("data", exist_ok=True)
+    with open(STATE_PATH, "w", encoding="utf-8") as f:
+        json.dump({"notified_until": now.isoformat()}, f)
+
+
 def main():
     webhook = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
     if not webhook:
@@ -49,7 +73,7 @@ def main():
         return 0
 
     now = datetime.now(timezone.utc)
-    since = now - timedelta(minutes=WINDOW_MIN)
+    since = load_state(now)
 
     lines = []
     for path in sorted(glob.glob("data/track_*.csv")):
@@ -65,7 +89,7 @@ def main():
                         continue
                     if t.tzinfo is None:
                         t = t.replace(tzinfo=timezone(timedelta(hours=8)))
-                    if t < since or delta == 0:
+                    if t <= since or t > now or delta == 0:
                         continue
                     member = (row.get("member") or "").strip() or "-"
                     per_member[member][0] += delta
@@ -82,10 +106,12 @@ def main():
 
     if not lines:
         print("no movement; silent")
+        save_state(now)
         return 0
 
     stamp = now.astimezone(JST).strftime("%m/%d %H:%M")
-    content = f"📈 動きあり（{stamp} JST・過去{WINDOW_MIN}分）\n" + "\n".join(lines)
+    since_stamp = since.astimezone(JST).strftime("%m/%d %H:%M")
+    content = f"📈 動きあり（{since_stamp}〜{stamp} JST）\n" + "\n".join(lines)
     if len(content) > 1900:
         content = content[:1900] + "\n…（以下省略）"
 
@@ -98,8 +124,10 @@ def main():
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             print(f"sent: HTTP {resp.status}")
-    except Exception as e:  # 通知失敗でワークフローを落とさない
+    except Exception as e:  # 送信失敗時は状態を進めず次回再送
         print(f"send failed: {e}")
+        return 0
+    save_state(now)
     return 0
 
 
