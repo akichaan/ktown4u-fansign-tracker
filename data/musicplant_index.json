@@ -1,0 +1,20 @@
+{
+ "updatedAt": "2026-12-11T03:51:21+00:00",
+ "platform": {
+  "id": "musicplant",
+  "name": "MusicPlant (musicplant.co)",
+  "supported": true,
+  "events": [
+   {
+    "eventNo": "musicplant_wendy_0102_event",
+    "title": "[1/2 Event] WENDY - Gleam Hour (Video Call/Offline option)",
+    "platform": "musicplant",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
+    "hasSummary": false
+   }
+  ]
+ }
+}
