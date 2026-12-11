@@ -450,6 +450,28 @@
           }
         ],
         "end": "2027-01-02 23:59"
+      },
+      {
+        "id": "musicplant_ald1_1227_offline",
+        "name": "[12/27 OFFLINE] ALPHA DRIVE ONE - [UNBREAKABLE]",
+        "products": [
+          {
+            "pid": 23701,
+            "label": "ALD1 12/27 対面"
+          }
+        ],
+        "end": "2026-12-14 23:59"
+      },
+      {
+        "id": "musicplant_ald1_1227_videocall",
+        "name": "[12/27 1:1 VIDEO CALL] ALPHA DRIVE ONE - [UNBREAKABLE]",
+        "products": [
+          {
+            "pid": 23698,
+            "label": "ALD1 12/27 ヨントン"
+          }
+        ],
+        "end": "2026-12-14 23:59"
       }
     ]
   }
