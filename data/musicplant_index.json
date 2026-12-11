@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-11T08:22:36+00:00",
+ "updatedAt": "2026-12-11T09:53:39+00:00",
  "platform": {
   "id": "musicplant",
   "name": "MusicPlant (musicplant.co)",
@@ -8,6 +8,26 @@
    {
     "eventNo": "musicplant_wendy_0102_event",
     "title": "[1/2 Event] WENDY - Gleam Hour (Video Call/Offline option)",
+    "platform": "musicplant",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "musicplant_ald1_1227_offline",
+    "title": "[12/27 OFFLINE] ALPHA DRIVE ONE - [UNBREAKABLE]",
+    "platform": "musicplant",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "musicplant_ald1_1227_videocall",
+    "title": "[12/27 1:1 VIDEO CALL] ALPHA DRIVE ONE - [UNBREAKABLE]",
     "platform": "musicplant",
     "status": "live",
     "tracked": true,
