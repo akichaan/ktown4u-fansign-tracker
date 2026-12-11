@@ -150,6 +150,51 @@
           }
         ],
         "end": "2026-12-12 23:59"
+      },
+      {
+        "id": "applemusic_artms_1226_videocall",
+        "name": "[12/26 영상통화] ARTMS - [Hyper-Ego]",
+        "products": [
+          {
+            "pid": 124972,
+            "label": "희진 영상통화"
+          },
+          {
+            "pid": 124969,
+            "label": "김립 영상통화"
+          },
+          {
+            "pid": 124966,
+            "label": "진솔 영상통화"
+          },
+          {
+            "pid": 124960,
+            "label": "최리 영상통화"
+          }
+        ],
+        "end": "2026-12-14 23:59"
+      },
+      {
+        "id": "applemusic_artms_1226_groupvc",
+        "name": "[12/26 단체 영상통화] ARTMS - [Hyper-Ego]",
+        "products": [
+          {
+            "pid": 124975,
+            "label": "단체 영상통화"
+          }
+        ],
+        "end": "2026-12-14 23:59"
+      },
+      {
+        "id": "applemusic_artms_1226_offline",
+        "name": "[12/26 대면] ARTMS - [Hyper-Ego]",
+        "products": [
+          {
+            "pid": 124978,
+            "label": "대면 팬사인회"
+          }
+        ],
+        "end": "2026-12-14 23:59"
       }
     ]
   },
