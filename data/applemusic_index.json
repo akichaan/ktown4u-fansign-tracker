@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-11T07:30:24+00:00",
+ "updatedAt": "2026-12-11T07:39:46+00:00",
  "platform": {
   "id": "applemusic",
   "name": "Apple Music (en.applemusic.co.kr)",
@@ -53,6 +53,36 @@
     "tracked": true,
     "total": 0,
     "members": 7,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "applemusic_artms_1226_videocall",
+    "title": "[12/26 영상통화] ARTMS - [Hyper-Ego]",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 4,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "applemusic_artms_1226_groupvc",
+    "title": "[12/26 단체 영상통화] ARTMS - [Hyper-Ego]",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "applemusic_artms_1226_offline",
+    "title": "[12/26 대면] ARTMS - [Hyper-Ego]",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
     "hasSummary": false
    }
   ]
