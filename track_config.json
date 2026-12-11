@@ -245,6 +245,37 @@
           }
         ],
         "end": "2026-12-16 23:59"
+      },
+      {
+        "id": "yizhiyu_p1harmony_blowup_videocall2",
+        "name": "P1Harmony [BLOW UP] 一直娱 第2场 ヨントン",
+        "products": [
+          {
+            "productId": "88018E509BD1ACB1",
+            "label": "KEEHO ヨントン"
+          },
+          {
+            "productId": "15F02895BAB69E90",
+            "label": "THEO ヨントン"
+          },
+          {
+            "productId": "800D7AB3D1B7812E",
+            "label": "JIUNG ヨントン"
+          },
+          {
+            "productId": "FDBA86EC36D63495",
+            "label": "INTAK ヨントン"
+          },
+          {
+            "productId": "BD98C85533974A5C",
+            "label": "SOUL ヨントン"
+          },
+          {
+            "productId": "0877F44E7011A010",
+            "label": "JONGSEOB ヨントン"
+          }
+        ],
+        "end": "2026-12-17 23:59"
       }
     ]
   },
