@@ -1,0 +1,40 @@
+{
+ "updatedAt": "2026-12-11T05:30:45+00:00",
+ "platform": {
+  "id": "beatroad",
+  "name": "Beatroad (beatroad.co.kr)",
+  "supported": true,
+  "events": [
+   {
+    "eventNo": "beatroad_82major_heat_fansign3",
+    "title": "82MAJOR [HEAT] Beatroad 対面 3차",
+    "platform": "beatroad",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 0,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "beatroad_82major_heat_videocall3",
+    "title": "82MAJOR [HEAT] Beatroad ヨントン 3차",
+    "platform": "beatroad",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "beatroad_82major_heat_photo3",
+    "title": "82MAJOR [HEAT] Beatroad 1:1フォト 3차",
+    "platform": "beatroad",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
+    "hasSummary": false
+   }
+  ]
+ }
+}
