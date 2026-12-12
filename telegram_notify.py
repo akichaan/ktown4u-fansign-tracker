@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Telegram通知(本格版): data/track_*.csv の動き(delta!=0)をWebhookへ送る。
+
+- 前回どこまで通知したかを data/telegram_state.json に記録し、
+  (前回時刻, 今回時刻] の動きだけを送る。重複なし・取りこぼしなし。
+- GitHubの定期実行が遅れたり飛んだりしても、次回実行でまとめて拾う。
+- 遡り上限は24時間(初回や長期停止時に古い動きを大量送信しないため)。
+- 環境変数 DISCORD_WEBHOOK_URL が未設定なら何もせず、状態も進めない。
+- 送信に失敗したら状態を進めない(次回再送)。
+- 状態ファイルのコミットはワークフロー側(discord-notify.yml)が行う。
+"""
+import csv
+import glob
+import json
+import os
+import sys
+import urllib.request
+from collections import defaultdict
+from datetime import datetime, timedelta, timezone
+
+STATE_PATH = os.path.join("data", "telegram_state.json")
+MAX_LOOKBACK = timedelta(hours=24)
+JST = timezone(timedelta(hours=9))
+
+SHOP_LABELS = [
+    ("track_starriver_", "StarRiver"),
+    ("track_yizhiyu_", "一直娱"),
+    ("track_applemusic_", "Apple Music"),
+    ("track_musicplant_", "MusicPlant"),
+    ("track_beatroad_", "Beatroad"),
+    ("track_musicart_", "MusicArt"),
+    ("track_novera_", "NOVERA"),
+    ("track_weidian_", "weidian"),
+    ("track_kpopnara_", "KPOP NARA"),
+    ("track_fanme_", "Fanme"),
+    ("track_musicndrama_", "MusicNDrama"),
+]
+
+
+def label_for(path):
+    name = os.path.basename(path)
+    for prefix, shop in SHOP_LABELS:
+        if name.startswith(prefix):
+            rest = name[len(prefix):-4].replace("_", " ")
+            return f"{shop} {rest}".strip()
+    if name.startswith("track_") and name[6:-4].isdigit():
+        return f"Ktown4u {name[6:-4]}"
+    return name[:-4].replace("_", " ")
+
+
+def load_state(now):
+    """前回通知済み時刻を返す。無ければ直近35分だけ(初回)。"""
+    try:
+        with open(STATE_PATH, encoding="utf-8") as f:
+            t = datetime.fromisoformat(json.load(f)["notified_until"])
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=timezone.utc)
+        return max(t, now - MAX_LOOKBACK)
+    except Exception:
+        return now - timedelta(minutes=35)
+
+
+def save_state(now):
+    os.makedirs("data", exist_ok=True)
+    with open(STATE_PATH, "w", encoding="utf-8") as f:
+        json.dump({"notified_until": now.isoformat()}, f)
+
+
+def main():
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        print("TELEGRAM secrets not set; skip")
+        return 0
+
+    now = datetime.now(timezone.utc)
+    since = load_state(now)
+
+    lines = []
+    for path in sorted(glob.glob("data/track_*.csv")):
+        per_member = defaultdict(lambda: [0, None])  # member -> [delta_sum, latest_sales]
+        try:
+            with open(path, encoding="utf-8-sig", newline="") as f:
+                for row in csv.DictReader(f):
+                    try:
+                        t = datetime.fromisoformat(row["time"])
+                        delta = float(row["delta"])
+                        sales = float(row["sales"])
+                    except (KeyError, TypeError, ValueError):
+                        continue
+                    if t.tzinfo is None:
+                        t = t.replace(tzinfo=timezone(timedelta(hours=8)))
+                    if t <= since or t > now or delta == 0:
+                        continue
+                    member = (row.get("member") or "").strip() or "-"
+                    per_member[member][0] += delta
+                    per_member[member][1] = sales
+        except OSError:
+            continue
+        for member, (dsum, latest) in sorted(per_member.items()):
+            if dsum == 0:
+                continue
+            sign = "+" if dsum > 0 else ""
+            lines.append(
+                f"・{label_for(path)} / {member}: {sign}{dsum:g}（累計 {latest:g}）"
+            )
+
+    if not lines:
+        print("no movement; silent")
+        save_state(now)
+        return 0
+
+    stamp = now.astimezone(JST).strftime("%m/%d %H:%M")
+    since_stamp = since.astimezone(JST).strftime("%m/%d %H:%M")
+    content = f"📈 動きあり（{since_stamp}〜{stamp} JST）\n" + "\n".join(lines)
+    if len(content) > 3900:
+        content = content[:3900] + "\n…（以下省略）"
+
+    req = urllib.request.Request(
+        f"https://api.telegram.org/bot{token}/sendMessage",
+        data=json.dumps({"chat_id": chat_id, "text": content}).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            print(f"sent: HTTP {resp.status}")
+    except Exception as e:  # 送信失敗時は状態を進めず次回再送
+        print(f"send failed: {e}")
+        return 0
+    save_state(now)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
