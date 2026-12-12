@@ -574,7 +574,7 @@ def commit_push():
     global _LAST_PUSH_OK, _KNOWN_REMOTE_SHA
     if NOCOMMIT:
         return
-    with _io_guard():  # 防止抓取线程在 git rebase 重写工作区时写文件
+    with _IO_LOCK:  # 防止抓取线程在 git rebase 重写工作区时写文件(commit側は優先ガード対象外)
         snap = pending.snapshot()        # 账上"还没推上去"的行
         _repair_git_state()
         pending.reconcile(snap)          # 修复(rebase --abort)可能抹掉了没提交的行 -> 补回
