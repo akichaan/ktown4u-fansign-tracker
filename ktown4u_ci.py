@@ -79,7 +79,7 @@ except Exception:
     pass
 
 _STOP = False
-_IO_LOCK = threading.Lock()  # 串行化 fanme 线程写文件 vs commit_push 的 git 重写工作区
+_IO_LOCK = threading.RLock()  # 串行化 fanme 线程写文件 vs commit_push 的 git 重写工作区
 _LAST_PROGRESS = time.time()  # 主循环上次推进时间(看门狗用)
 WATCHDOG_SEC = 900            # 主循环超过这么久没进展 -> 判定卡死,强制接力+退出(2026-12-10: 300->900,慢API时误杀防止)
 
@@ -814,6 +814,28 @@ def _goods_thread():
             time.sleep(0.5)
 
 
+def _commit_thread():
+    """commit/push 専用スレッド。主ループは Ktown4u の CACHE_LOADING 再試行で
+    1周2〜3分かかることがあり、主ループ内で commit を判定すると反映間隔が
+    そのまま3分超になる。commit 自体は数秒で済むので独立に60秒ごと回す。"""
+    while not _STOP:
+        for _ in range(COMMIT_EVERY * 2):
+            if _STOP:
+                return
+            time.sleep(0.5)
+        try:
+            import musicndrama_ci
+            musicndrama_ci.main()   # 顺带抓 musicndrama(写自己的 CSV + mnd_index.json)
+        except Exception as e:
+            print("musicndrama 抓取出错:", e)
+        try:
+            with _IO_LOCK:
+                build_index(_DISCOVERED, _TRACKED)
+            commit_push()
+        except Exception as e:
+            print("commit 线程出错:", e)
+
+
 def main():
     global _LAST_PROGRESS
     _LAST_PROGRESS = time.time()
@@ -840,6 +862,7 @@ def main():
     threading.Thread(target=_kpopnara_thread, daemon=True).start()  # kpopnara 独立抓取
     threading.Thread(target=_beatroad_thread, daemon=True).start()  # beatroad 独立抓取
     threading.Thread(target=_musicplant_thread, daemon=True).start()  # musicplant 独立抓取
+    threading.Thread(target=_commit_thread, daemon=True).start()  # commit/push 独立
     while time.time() < end and not _STOP:
         _LAST_PROGRESS = time.time()   # 每轮开始打点,告诉看门狗主循环还活着
         ts = datetime.now(BJ).isoformat(timespec="seconds")  # 北京时间记录
@@ -850,16 +873,6 @@ def main():
                 print(f"[{ts}] event {e}: {ex}")
             _LAST_PROGRESS = time.time()   # 每个活动抓完也打点(k4 可能慢)
         polls += 1
-        if time.time() - last_commit >= COMMIT_EVERY:
-            try:
-                import musicndrama_ci
-                musicndrama_ci.main()   # 顺带抓 musicndrama(写自己的 CSV + mnd_index.json)
-            except Exception as e:
-                print("musicndrama 抓取出错:", e)
-            build_index(_DISCOVERED, _TRACKED)  # 用最新 CSV 刷新索引里的总量(不发请求)
-            commit_push()
-            last_commit = time.time()
-            _LAST_PROGRESS = time.time()   # 提交后打点(commit/push 可能慢)
         if time.time() - last_discover >= DISCOVER_EVERY:
             new_tracked = refresh_discovery_and_index()
             for e in new_tracked:
