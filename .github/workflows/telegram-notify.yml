@@ -18,6 +18,7 @@ jobs:
           sparse-checkout: |
             data
             telegram_notify.py
+            telegram_state.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -30,7 +31,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/telegram_state.json
+          git add telegram_state.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "telegram notify state"
           for i in 1 2 3 4 5; do
