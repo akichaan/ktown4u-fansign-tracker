@@ -16,6 +16,7 @@
 import base64
 import csv
 import glob
+import io
 import json
 import os
 import re
@@ -85,9 +86,69 @@ def _read_rows(path):
     return rows
 
 
+def _read_tail_rows(path, chunk=512 * 1024):
+    """ファイル末尾 chunk バイト分の行だけ読む(巨大CSVの全読み回避)。"""
+    try:
+        size = os.path.getsize(path)
+    except OSError:
+        return []
+    with open(path, "rb") as f:
+        if size > chunk:
+            f.seek(size - chunk)
+            data = f.read()
+            nl = data.find(b"\n")
+            if nl < 0:
+                return []
+            data = data[nl + 1:]
+        else:
+            data = f.read()
+    rows = []
+    for r in csv.reader(io.StringIO(data.decode("utf-8-sig", errors="replace"))):
+        # 時刻のパースは行数分やると重いので、形式だけ軽く見る
+        if len(r) >= 3 and len(r[0]) >= 16 and r[0][4] == "-" and r[0][7] == "-":
+            rows.append((r + [""])[:4])
+    return rows
+
+
 def normalize(path, extra=()):
     """把 extra 并入 path:按 (时间,成员) 去重(已有的优先)、按时间排序、重算每个成员的增量。
-    返回新增行数。文件已有序且无新增时不重写。"""
+    返回新增行数。文件已有序且无新增时不重写。
+
+    高速経路: extra が全部すでにファイル末尾にある(reconcile の定常状態)か、
+    全部末尾より新しい(追記のみ)場合は、巨大CSVを全読みせず末尾だけ見て済ませる。
+    途中に挿入が要る場合(pending の古い行など)は従来の全読み経路に落とす。"""
+    extra = [r for r in (["" if x is None else str(x) for x in r][:4] for r in extra)
+             if len(r) >= 3 and _parse_time(r[0]) is not None]
+    if extra and os.path.exists(path):
+        tail = _read_tail_rows(path)
+        if tail:
+            tail_keys = {(r[0], r[1]) for r in tail}
+            new = [r for r in extra if (r[0], r[1]) not in tail_keys]
+            if not new:
+                return 0
+            last_time = _parse_time(tail[-1][0])  # ファイルは時刻順前提
+            if last_time is not None and all(_parse_time(r[0]) > last_time for r in new):
+                last_val = {}
+                for r in tail:
+                    last_val[r[1]] = r[2]
+                if all(r[1] in last_val for r in new):
+                    new.sort(key=lambda r: _parse_time(r[0]))
+                    with open(path, "a", newline="", encoding="utf-8") as f:
+                        w = csv.writer(f)
+                        for r in new:
+                            try:
+                                v = int(float(r[2]))
+                                prev = int(float(last_val[r[1]]))
+                                delta = str(v - prev)
+                            except ValueError:
+                                delta = r[3] if len(r) > 3 else ""
+                            w.writerow([r[0], r[1], r[2], delta])
+                            last_val[r[1]] = r[2]
+                    return len(new)
+    return _normalize_full(path, extra)
+
+
+def _normalize_full(path, extra=()):
     rows = _read_rows(path)
     seen = {(r[0], r[1]) for r in rows}
     added = 0
