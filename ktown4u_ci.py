@@ -473,9 +473,15 @@ def _watchdog():
 
 
 def _git(args, timeout=60):
-    """跑 git 命令,带超时;超时/出错都不抛(避免卡死整个抓取进程)。"""
+    """跑 git 命令,带超时;超时/出错都不抛(避免卡死整个抓取进程)。
+    失败时把 stderr 末尾打出来(以前 -q で理由が見えなかった)。"""
     try:
-        return subprocess.run(["git", *args], check=False, timeout=timeout)
+        r = subprocess.run(["git", *args], check=False, timeout=timeout,
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            tail = (r.stderr or r.stdout or "").strip().splitlines()[-3:]
+            print(f"git {' '.join(args[:3])} 失败 rc={r.returncode}: " + " / ".join(tail))
+        return r
     except subprocess.TimeoutExpired:
         print(f"git {args[0]} 超时{timeout}s,跳过本次")
         return None
@@ -541,12 +547,12 @@ def commit_push():
         _commit_if_changed("track")
         # 变基到远端:CSV 走 union(两边行都留),json 索引走 -X theirs(本任务最新生成的为准)。
         if not _ok(_git(["pull", "--rebase", "--autostash", "-X", "theirs", "-q", "origin", "main"],
-                        timeout=90)):
+                        timeout=180)):
             print("⚠️ pull --rebase 失败,改为:中止 -> 合并远端行 -> 对齐远端 -> 提交本地数据")
             _git(["rebase", "--abort"], timeout=30)
             _repair_git_state()
             pending.reconcile(snap)
-            if _ok(_git(["fetch", "-q", "origin", "main"], timeout=90)):
+            if _ok(_git(["fetch", "origin", "main"], timeout=180)):
                 _merge_remote_csvs_into_worktree()
                 _git(["reset", "-q", "--soft", "origin/main"], timeout=30)
                 _git(["reset", "-q", "origin/main", "--", "."], timeout=30)   # 暂存区先对齐远端(不碰代码文件)
@@ -560,7 +566,7 @@ def commit_push():
         if _commit_if_changed(f"backfill 补回{nrows}行(存档{nfiles}个)" if (nfiles or nrows) else "track(tidy)"):
             if nfiles or nrows:
                 print(f"🩹 已补回断链期间的 {nrows} 行(来自 {nfiles} 个存档)")
-        if _ok(_git(["push", "-q", "origin", "HEAD:main"], timeout=60)):
+        if _ok(_git(["push", "origin", "HEAD:main"], timeout=300)):
             _LAST_PUSH_OK = time.time()
             pending.clear(snap)          # 推上去了才销账
         else:
