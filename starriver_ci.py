@@ -266,9 +266,20 @@ def load_events():
     if cfg.get("autoDiscover"):
         try:
             seen = {e["id"] for e in events}
+            # Manual events use readable ids, auto events use activity ids,
+            # so the same round can appear twice. Skip an auto event when
+            # any of its goodsIds is already registered manually.
+            manual_goods = {
+                str(prod.get("goodsId"))
+                for e in events
+                for prod in e.get("products", [])
+                if prod.get("goodsId") is not None
+            }
             for ev in discover(int(cfg.get("discoverPages", 3))):
-                if ev["id"] not in seen:
+                goods = {str(prod.get("goodsId")) for prod in ev.get("products", [])}
+                if ev["id"] not in seen and not (goods & manual_goods):
                     events.append(ev)
+                    seen.add(ev["id"])
         except Exception as e:
             print("starriver discover 出错:", e)
     return events
