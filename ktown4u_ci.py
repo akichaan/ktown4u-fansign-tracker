@@ -545,19 +545,16 @@ def commit_push():
         pending.reconcile(snap)          # 修复(rebase --abort)可能抹掉了没提交的行 -> 补回
         _git(["add", "data"], timeout=30)
         _commit_if_changed("track")
-        # 变基到远端:CSV 走 union(两边行都留),json 索引走 -X theirs(本任务最新生成的为准)。
-        if not _ok(_git(["pull", "--rebase", "--autostash", "-X", "theirs", "-q", "origin", "main"],
-                        timeout=180)):
-            print("⚠️ pull --rebase 失败,改为:中止 -> 合并远端行 -> 对齐远端 -> 提交本地数据")
-            _git(["rebase", "--abort"], timeout=30)
-            _repair_git_state()
-            pending.reconcile(snap)
-            if _ok(_git(["fetch", "origin", "main"], timeout=180)):
-                _merge_remote_csvs_into_worktree()
-                _git(["reset", "-q", "--soft", "origin/main"], timeout=30)
-                _git(["reset", "-q", "origin/main", "--", "."], timeout=30)   # 暂存区先对齐远端(不碰代码文件)
-                _git(["add", "data"], timeout=30)                             # 只提交数据
-                _commit_if_changed("track(resync)")
+        # fetch-depth=1 の shallow checkout では pull --rebase が履歴を
+        # 取りに行って重くなり、watchdog(600s)に殺される。最初から
+        # depth=1 fetch -> 遠端CSV行を合流 -> origin/main に揃えて
+        # データだけ再コミット、の resync 経路を使う。
+        if _ok(_git(["fetch", "--depth=1", "origin", "main"], timeout=180)):
+            _merge_remote_csvs_into_worktree()
+            _git(["reset", "-q", "--soft", "origin/main"], timeout=30)
+            _git(["reset", "-q", "origin/main", "--", "."], timeout=30)   # 暂存区先对齐远端(不碰代码文件)
+            _git(["add", "data"], timeout=60)                             # 只提交数据
+            _commit_if_changed("track(resync)")
         # 补上:远端存档(上个任务断链时存的)+ 账上的行;再整理 union 合并后的顺序
         nfiles, nrows = pending.merge_pending_files()
         nrows += pending.reconcile(snap)
