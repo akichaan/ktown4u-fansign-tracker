@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12T19:59:58+00:00",
+ "updatedAt": "2026-12-12T20:01:07+00:00",
  "platform": {
   "id": "musicplant",
   "name": "MusicPlant (musicplant.co)",
@@ -11,7 +11,7 @@
     "platform": "musicplant",
     "status": "live",
     "tracked": true,
-    "total": 59,
+    "total": 64,
     "members": 1,
     "hasSummary": false
    },
