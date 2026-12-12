@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Telegram通知(本格版): data/track_*.csv の動き(delta!=0)をWebhookへ送る。
 
-- 前回どこまで通知したかを data/telegram_state.json に記録し、
+- 前回どこまで通知したかを telegram_state.json (リポジトリ直下。
+  data/ の中だとトラッカー側のコミットで消されるため外に置く) に記録し、
   (前回時刻, 今回時刻] の動きだけを送る。重複なし・取りこぼしなし。
 - GitHubの定期実行が遅れたり飛んだりしても、次回実行でまとめて拾う。
 - 遡り上限は24時間(初回や長期停止時に古い動きを大量送信しないため)。
@@ -18,7 +19,7 @@ import urllib.request
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
-STATE_PATH = os.path.join("data", "telegram_state.json")
+STATE_PATH = "telegram_state.json"
 MAX_LOOKBACK = timedelta(hours=24)
 JST = timezone(timedelta(hours=9))
 
@@ -61,7 +62,6 @@ def load_state(now):
 
 
 def save_state(now):
-    os.makedirs("data", exist_ok=True)
     with open(STATE_PATH, "w", encoding="utf-8") as f:
         json.dump({"notified_until": now.isoformat()}, f)
 
