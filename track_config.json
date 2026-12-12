@@ -207,7 +207,7 @@
   "beatroadEvery": 10,
   "starriver": {
     "_note": "StarRiver(星河集美)库存型:签售商品(goodsType=20)销量被官方隐藏(isShowSalesNum=false),只能用 SKU 库存推定。sales = cap(见过的最大库存) − 当前库存,按 SKU=成员拆分(同活动多地址版本按成员名合并)。全部 SKU 库存一致时疑似共享池,自动回退为整商品一行。手动登记 goodsId 为主(活动详情页 URL 或 H5 商品 id),autoDiscover=true 时扫活动列表自动发现。",
-    "autoDiscover": false,
+    "autoDiscover": true,
     "discoverPages": 3,
     "events": [
       {
