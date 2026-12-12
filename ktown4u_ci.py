@@ -239,14 +239,27 @@ def csv_path(eno):
 
 
 def last_sales(path):
+    """メンバーごとの最新 sales。巨大CSVを毎回全部読むと build_index が
+    コミットごとに数百MB読み直して push 前に時間切れになるので、
+    末尾だけ読む(直近の記録は末尾数KB〜数十KBに入る)。"""
     prev = {}
-    if os.path.exists(path):
-        with open(path, encoding="utf-8-sig") as f:
-            for row in csv.DictReader(f):
+    if not os.path.exists(path):
+        return prev
+    try:
+        size = os.path.getsize(path)
+        with open(path, "rb") as f:
+            if size > 1048576:
+                f.seek(size - 1048576)
+                f.readline()          # 途中で切れた行を捨てる
+            text = f.read().decode("utf-8-sig", errors="ignore")
+        for row in csv.reader(text.splitlines()):
+            if len(row) >= 3 and row[0] != "time":
                 try:
-                    prev[row["member"]] = int(float(row["sales"]))
-                except (TypeError, ValueError, KeyError):
+                    prev[row[1]] = int(float(row[2]))
+                except ValueError:
                     pass
+    except OSError:
+        pass
     return prev
 
 
