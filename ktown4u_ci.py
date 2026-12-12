@@ -556,14 +556,21 @@ def commit_push():
             _git(["add", "data"], timeout=60)                             # 只提交数据
             _commit_if_changed("track(resync)")
         # 补上:远端存档(上个任务断链时存的)+ 账上的行;再整理 union 合并后的顺序
+        _t = time.time()
         nfiles, nrows = pending.merge_pending_files()
+        print(f"[commit] merge_pending {time.time()-_t:.0f}s files={nfiles} rows={nrows}")
+        _t = time.time()
         nrows += pending.reconcile(snap)
-        pending.tidy(snap.keys())
+        print(f"[commit] reconcile {time.time()-_t:.0f}s")
+        # tidy は reconcile/merge で正規化済みなので省略(巨大CSV再読込回避)
         _git(["add", "data"], timeout=30)
         if _commit_if_changed(f"backfill 补回{nrows}行(存档{nfiles}个)" if (nfiles or nrows) else "track(tidy)"):
             if nfiles or nrows:
                 print(f"🩹 已补回断链期间的 {nrows} 行(来自 {nfiles} 个存档)")
-        if _ok(_git(["push", "origin", "HEAD:main"], timeout=300)):
+        _t = time.time()
+        _pushed = _ok(_git(["push", "origin", "HEAD:main"], timeout=300))
+        print(f"[commit] push {time.time()-_t:.0f}s ok={_pushed}")
+        if _pushed:
             _LAST_PUSH_OK = time.time()
             pending.clear(snap)          # 推上去了才销账
         else:
