@@ -80,6 +80,27 @@ except Exception:
 
 _STOP = False
 _IO_LOCK = threading.RLock()  # 串行化 fanme 线程写文件 vs commit_push 的 git 重写工作区
+_COMMIT_WANT = threading.Event()  # commit スレッドがロック待ち中は収集側が譲る
+
+import contextlib
+@contextlib.contextmanager
+def _io_guard():
+    """収集スレッド用: commit が待っている間はロックを取りに行かず譲る。
+    全収集スレッドが取得(fetch)中ずっとロックを持つため、素のロックだと
+    commit が行列の後ろで何分も待たされる。"""
+    while not _STOP:
+        if _COMMIT_WANT.is_set():
+            time.sleep(0.2)
+            continue
+        if _IO_LOCK.acquire(timeout=1):
+            break
+    try:
+        yield
+    finally:
+        try:
+            _IO_LOCK.release()
+        except RuntimeError:
+            pass
 _LAST_PROGRESS = time.time()  # 主循环上次推进时间(看门狗用)
 WATCHDOG_SEC = 900            # 主循环超过这么久没进展 -> 判定卡死,强制接力+退出(2026-12-10: 300->900,慢API时误杀防止)
 
@@ -553,7 +574,7 @@ def commit_push():
     global _LAST_PUSH_OK, _KNOWN_REMOTE_SHA
     if NOCOMMIT:
         return
-    with _IO_LOCK:  # 防止抓取线程在 git rebase 重写工作区时写文件
+    with _io_guard():  # 防止抓取线程在 git rebase 重写工作区时写文件
         snap = pending.snapshot()        # 账上"还没推上去"的行
         _repair_git_state()
         pending.reconcile(snap)          # 修复(rebase --abort)可能抹掉了没提交的行 -> 补回
@@ -664,7 +685,7 @@ def _fanme_thread():
     while not _STOP:
         t0 = time.time()
         try:
-            with _IO_LOCK:    # 与 commit_push 互斥,避免 git rebase 时写文件
+            with _io_guard():    # 与 commit_push 互斥,避免 git rebase 时写文件
                 fanme_ci.main()   # 11商品并发抓取(~1s),写 CSV + fanme_index.json
         except Exception as e:
             print("fanme 抓取出错:", e)
@@ -679,7 +700,7 @@ def _applemusic_thread():
     while not _STOP:
         t0 = time.time()
         try:
-            with _IO_LOCK:    # 与 commit_push 互斥
+            with _io_guard():    # 与 commit_push 互斥
                 applemusic_ci.main()   # 写 track_applemusic_*.csv + applemusic_index.json
         except Exception as e:
             print("applemusic 抓取出错:", e)
@@ -693,7 +714,7 @@ def _starriver_thread():
     while not _STOP:
         t0 = time.time()
         try:
-            with _IO_LOCK:    # 与 commit_push 互斥
+            with _io_guard():    # 与 commit_push 互斥
                 starriver_ci.main()   # 写 track_starriver_*.csv + starriver_index.json
         except Exception as e:
             print("starriver 抓取出错:", e)
@@ -707,7 +728,7 @@ def _musicart_thread():
     while not _STOP:
         t0 = time.time()
         try:
-            with _IO_LOCK:    # 与 commit_push 互斥
+            with _io_guard():    # 与 commit_push 互斥
                 musicart_ci.main()   # 写 track_musicart_*.csv + musicart_index.json
         except Exception as e:
             print("musicart 抓取出错:", e)
@@ -721,7 +742,7 @@ def _yizhiyu_thread():
     while not _STOP:
         t0 = time.time()
         try:
-            with _IO_LOCK:    # 与 commit_push 互斥
+            with _io_guard():    # 与 commit_push 互斥
                 yizhiyu_ci.main()   # 写 track_yizhiyu_*.csv + yizhiyu_index.json
         except Exception as e:
             print("yizhiyu 抓取出错:", e)
@@ -735,7 +756,7 @@ def _novera_thread():
     while not _STOP:
         t0 = time.time()
         try:
-            with _IO_LOCK:    # 与 commit_push 互斥
+            with _io_guard():    # 与 commit_push 互斥
                 novera_ci.main()   # 写 track_novera_*.csv + novera_index.json
         except Exception as e:
             print("novera 抓取出错:", e)
@@ -749,7 +770,7 @@ def _weidian_thread():
     while not _STOP:
         t0 = time.time()
         try:
-            with _IO_LOCK:    # 与 commit_push 互斥
+            with _io_guard():    # 与 commit_push 互斥
                 weidian_ci.main()   # 写 track_weidian_*.csv + weidian_index.json
         except Exception as e:
             print("weidian 抓取出错:", e)
@@ -763,7 +784,7 @@ def _kpopnara_thread():
     while not _STOP:
         t0 = time.time()
         try:
-            with _IO_LOCK:    # 与 commit_push 互斥
+            with _io_guard():    # 与 commit_push 互斥
                 kpopnara_ci.main()   # 写 track_kpopnara_*.csv + kpopnara_index.json
         except Exception as e:
             print("kpopnara 抓取出错:", e)
@@ -777,7 +798,7 @@ def _beatroad_thread():
     while not _STOP:
         t0 = time.time()
         try:
-            with _IO_LOCK:    # 与 commit_push 互斥
+            with _io_guard():    # 与 commit_push 互斥
                 beatroad_ci.main()   # 写 track_beatroad_*.csv + beatroad_index.json
         except Exception as e:
             print("beatroad 抓取出错:", e)
@@ -792,7 +813,7 @@ def _musicplant_thread():
     while not _STOP:
         t0 = time.time()
         try:
-            with _IO_LOCK:    # 与 commit_push 互斥
+            with _io_guard():    # 与 commit_push 互斥
                 musicplant_ci.main()   # 写 track_musicplant_*.csv + musicplant_index.json
         except Exception as e:
             print("musicplant 抓取出错:", e)
@@ -806,7 +827,7 @@ def _goods_thread():
     while not _STOP:
         t0 = time.time()
         try:
-            with _IO_LOCK:    # 与 commit_push 互斥
+            with _io_guard():    # 与 commit_push 互斥
                 k4goods_ci.main()   # 写 track_g<N>.csv + goods_index.json
         except Exception as e:
             print("k4goods 抓取出错:", e)
@@ -814,24 +835,41 @@ def _goods_thread():
             time.sleep(0.5)
 
 
+def _musicndrama_thread():
+    """musicndrama 独立线程:每60秒抓一次。commit 経路に入れると
+    ネットワーク待ちで反映が遅れるため分離。"""
+    import musicndrama_ci
+    while not _STOP:
+        t0 = time.time()
+        try:
+            with _io_guard():
+                musicndrama_ci.main()
+        except Exception as e:
+            print("musicndrama 抓取出错:", e)
+        while not _STOP and time.time() - t0 < 60:
+            time.sleep(0.5)
+
+
 def _commit_thread():
     """commit/push 専用スレッド。主ループは Ktown4u の CACHE_LOADING 再試行で
     1周2〜3分かかることがあり、主ループ内で commit を判定すると反映間隔が
     そのまま3分超になる。commit 自体は数秒で済むので独立に60秒ごと回す。"""
+    first = True
     while not _STOP:
-        for _ in range(COMMIT_EVERY * 2):
+        wait = 20 if first else COMMIT_EVERY
+        first = False
+        for _ in range(wait * 2):
             if _STOP:
                 return
             time.sleep(0.5)
         try:
-            import musicndrama_ci
-            musicndrama_ci.main()   # 顺带抓 musicndrama(写自己的 CSV + mnd_index.json)
-        except Exception as e:
-            print("musicndrama 抓取出错:", e)
-        try:
-            with _IO_LOCK:
-                build_index(_DISCOVERED, _TRACKED)
-            commit_push()
+            _COMMIT_WANT.set()
+            try:
+                with _IO_LOCK:
+                    build_index(_DISCOVERED, _TRACKED)
+                    commit_push()
+            finally:
+                _COMMIT_WANT.clear()
         except Exception as e:
             print("commit 线程出错:", e)
 
@@ -862,6 +900,7 @@ def main():
     threading.Thread(target=_kpopnara_thread, daemon=True).start()  # kpopnara 独立抓取
     threading.Thread(target=_beatroad_thread, daemon=True).start()  # beatroad 独立抓取
     threading.Thread(target=_musicplant_thread, daemon=True).start()  # musicplant 独立抓取
+    threading.Thread(target=_musicndrama_thread, daemon=True).start()  # musicndrama 独立
     threading.Thread(target=_commit_thread, daemon=True).start()  # commit/push 独立
     while time.time() < end and not _STOP:
         _LAST_PROGRESS = time.time()   # 每轮开始打点,告诉看门狗主循环还活着
