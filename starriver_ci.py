@@ -186,7 +186,16 @@ def discover(max_pages=3, page_size=20):
             break
         for a in recs:
             if (a.get("activityStatusName") or "") == "end":
-                continue
+                # Keep recently ended activities for two more days so
+                # post-deadline order reflection is still recorded.
+                try:
+                    end_dt = datetime.strptime(
+                        (a.get("endTime") or "")[:19], "%Y-%m-%d %H:%M:%S"
+                    ).replace(tzinfo=BJ)
+                except ValueError:
+                    continue
+                if datetime.now(BJ) - end_dt > timedelta(days=2):
+                    continue
             tname = (a.get("activityTypeName") or "")
             aname = (a.get("activityName") or "")
             if tname and not any(k in tname.lower() for k in FANSIGN_TYPE_KW):
