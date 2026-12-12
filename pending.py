@@ -146,20 +146,27 @@ def tidy(paths):
 def merge_pending_files():
     """把 data/pending/*.csv 并回原表并删掉存档。返回 (合并的存档数, 补回的行数)。"""
     files = sorted(glob.glob(os.path.join(PENDDIR, "*.csv")))
-    done, rows_added = 0, 0
+    # 存档が溜まると、ファイルごとに巨大CSVを読み直す normalize が
+    # 何十回も走って push 前に時間切れになる。全部集めてから
+    # パスごとに1回だけ normalize する。
+    by_path, done = {}, 0
     for fp in files:
         try:
-            by_path = {}
             with open(fp, encoding="utf-8", newline="") as f:
                 for r in csv.reader(f):
                     if len(r) >= 4 and _TARGET_OK.match(r[0]):
                         by_path.setdefault(r[0], []).append(r[1:5])
-            for p, rows in by_path.items():
-                rows_added += normalize(p, rows)
-            os.remove(fp)
             done += 1
         except Exception as e:
             print(f"合并存档 {fp} 失败(下轮再试): {e}")
+    rows_added = 0
+    for path, rows in by_path.items():
+        rows_added += normalize(path, rows)
+    for fp in files:
+        try:
+            os.remove(fp)
+        except OSError:
+            pass
     return done, rows_added
 
 
