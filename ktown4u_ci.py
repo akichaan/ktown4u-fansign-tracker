@@ -454,6 +454,7 @@ def dispatch_next():
 
 
 _LAST_PUSH_OK = time.time()   # 上次成功推送时间(看门狗用)
+_KNOWN_REMOTE_SHA = None      # 最後に確認した origin/main のSHA(変わってなければfetch/resync省略)
 PUSH_STALE_SEC = 600          # 超过这么久没推送成功 -> 视为"活着但推不上去",同样自愈
 
 
@@ -549,7 +550,7 @@ def _merge_remote_csvs_into_worktree():
 
 
 def commit_push():
-    global _LAST_PUSH_OK
+    global _LAST_PUSH_OK, _KNOWN_REMOTE_SHA
     if NOCOMMIT:
         return
     with _IO_LOCK:  # 防止抓取线程在 git rebase 重写工作区时写文件
@@ -562,12 +563,30 @@ def commit_push():
         # 取りに行って重くなり、watchdog(600s)に殺される。最初から
         # depth=1 fetch -> 遠端CSV行を合流 -> origin/main に揃えて
         # データだけ再コミット、の resync 経路を使う。
-        if _ok(_git(["fetch", "--depth=1", "origin", "main"], timeout=180)):
-            _merge_remote_csvs_into_worktree()
-            _git(["reset", "-q", "--soft", "origin/main"], timeout=30)
-            _git(["reset", "-q", "origin/main", "--", "."], timeout=30)   # 暂存区先对齐远端(不碰代码文件)
-            _git(["add", "data"], timeout=60)                             # 只提交数据
-            _commit_if_changed("track(resync)")
+        # 遠端が前回確認時から変わっていなければ fetch も resync 合流も省略する。
+        # 合流は差分CSVを丸ごと読み直す(normalize)ため、定常状態で毎回やると
+        # commit_push が数分かかり、_IO_LOCK で収集スレッドまで止めてしまう。
+        _t = time.time()
+        _remote_sha = None
+        _ls = _git(["ls-remote", "origin", "refs/heads/main"], timeout=30)
+        if _ok(_ls) and _ls.stdout.split():
+            _remote_sha = _ls.stdout.split()[0]
+        if _remote_sha is not None and _remote_sha == _KNOWN_REMOTE_SHA:
+            print(f"[commit] remote unchanged, skip fetch/resync {time.time()-_t:.0f}s")
+        elif _ok(_git(["fetch", "--depth=1", "origin", "main"], timeout=180)):
+            _KNOWN_REMOTE_SHA = _remote_sha
+            # origin/main が手元HEADの祖先なら遠端に新しい行はない -> 合流不要
+            _anc = subprocess.run(["git", "merge-base", "--is-ancestor", "origin/main", "HEAD"],
+                                  capture_output=True).returncode == 0
+            if _anc:
+                print(f"[commit] remote is ancestor, skip merge {time.time()-_t:.0f}s")
+            else:
+                _merge_remote_csvs_into_worktree()
+                _git(["reset", "-q", "--soft", "origin/main"], timeout=30)
+                _git(["reset", "-q", "origin/main", "--", "."], timeout=30)   # 暂存区先对齐远端(不碰代码文件)
+                _git(["add", "data"], timeout=60)                             # 只提交数据
+                _commit_if_changed("track(resync)")
+                print(f"[commit] fetch+resync {time.time()-_t:.0f}s")
         # 补上:远端存档(上个任务断链时存的)+ 账上的行;再整理 union 合并后的顺序
         _t = time.time()
         nfiles, nrows = pending.merge_pending_files()
@@ -585,6 +604,9 @@ def commit_push():
         print(f"[commit] push {time.time()-_t:.0f}s ok={_pushed}")
         if _pushed:
             _LAST_PUSH_OK = time.time()
+            _head = _git(["rev-parse", "HEAD"], timeout=30)
+            if _ok(_head) and _head.stdout.strip():
+                _KNOWN_REMOTE_SHA = _head.stdout.strip()
             pending.clear(snap)          # 推上去了才销账
         else:
             # 推不上去就立刻存档,不等任务"临死"(临死时机不可靠,可能直接被 kill)
