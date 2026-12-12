@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12T00:15:18+00:00",
+ "updatedAt": "2026-12-12T03:03:15+00:00",
  "platforms": [
   {
    "id": "ktown4u",
@@ -298,8 +298,8 @@
      "status": "ended",
      "tracked": true,
      "hasSummary": true,
-     "total": 98703,
-     "members": 25
+     "total": 98632,
+     "members": 24
     },
     {
      "eventNo": "44498215",
@@ -532,8 +532,8 @@
      "status": "ended",
      "tracked": true,
      "hasSummary": true,
-     "total": 1666378,
-     "members": 51
+     "total": 1663847,
+     "members": 50
     },
     {
      "eventNo": "44547419",
@@ -649,8 +649,8 @@
      "status": "ended",
      "tracked": true,
      "hasSummary": true,
-     "total": 37080,
-     "members": 20
+     "total": 36954,
+     "members": 19
     },
     {
      "eventNo": "44554869",
@@ -740,8 +740,8 @@
      "status": "ended",
      "tracked": true,
      "hasSummary": true,
-     "total": 9584,
-     "members": 19
+     "total": 9384,
+     "members": 18
     },
     {
      "eventNo": "44702446",
