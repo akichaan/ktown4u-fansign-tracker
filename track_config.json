@@ -1,478 +1,528 @@
 {
-  "interval": 10,
-  "runSeconds": 3000,
-  "commitEvery": 60,
-  "discoverEvery": 60,
-  "fanmeEvery": 10,
-  "goodsEvery": 10,
-  "ktown4u": {
-    "shopNo": 164,
-    "autoTrackOpenFansign": false,
-    "extraEvents": [
-      {
-        "eventNo": 44703176,
-        "siblings": {
-          "174": 44703105,
-          "197": 44703179,
-          "198": 44703182
-        }
-      }
-    ],
-    "goods": [],
-    "excludeEvents": [
-      "44553792"
-    ],
-    "memberAliases": {
-      "카이": "KAI",
-      "세훈": "SEHUN"
+ "interval": 10,
+ "runSeconds": 3000,
+ "commitEvery": 60,
+ "discoverEvery": 60,
+ "fanmeEvery": 10,
+ "goodsEvery": 10,
+ "ktown4u": {
+  "shopNo": 164,
+  "autoTrackOpenFansign": false,
+  "extraEvents": [
+   {
+    "eventNo": 44703176,
+    "siblings": {
+     "174": 44703105,
+     "197": 44703179,
+     "198": 44703182
     }
-  },
-  "analysis": {
-    "slots": 30,
-    "phiLow": 0.55,
-    "phiHigh": 0.75,
-    "bigThreshold": 10
-  },
-  "musicndrama": {
-    "_note": "云端经 MND_PROXY(日本ISP住宅代理)抓 musicndrama,绕开机房IP封锁",
-    "events": []
-  },
-  "fanme": {
-    "_note": "fanme(Shopline)公开 check_stock 接口;每成员每类型独立商品=分成员 cut。云端若被封用 FANME_PROXY",
-    "events": []
-  },
-  "applemusicEvery": 10,
-  "applemusic": {
-    "_note": "Apple Music 글로벌스토어(en.applemusic.co.kr) 상품 페이지 내장 JSON의 sell_count(누적 판매수)를 추적. 멤버별 상품=멤버별 pid. pid는 en 사이트에서 앨범명으로 검색하면 멤버별 상품이 나옴. countField는 sell_count / makeshop_sell_count 중 선택(기본 sell_count). autoDiscover=true면 카테고리 페이지를 스캔해 팬사인 상품을 자동 발견하지만, 영상통화 멤버 상품은 카테고리에 일부만 노출되므로 중요한 회차는 수동 등록 권장.",
-    "countField": "sell_count",
-    "autoDiscover": false,
-    "discoverCategories": [
-      101,
-      1519
-    ],
-    "discoverPages": 3,
-    "events": [
-      {
-        "id": "applemusic_lun8_1224_videocall",
-        "name": "[12/24 영상통화] 루네이트 (LUN8) - 4TH MINI ALBUM [Off the Grid]",
-        "products": [
-          {
-            "pid": 125899,
-            "label": "이안 영상통화"
-          },
-          {
-            "pid": 125902,
-            "label": "타쿠마 영상통화"
-          },
-          {
-            "pid": 125905,
-            "label": "유우마 영상통화"
-          },
-          {
-            "pid": 125908,
-            "label": "진수 영상통화"
-          },
-          {
-            "pid": 125911,
-            "label": "카엘 영상통화"
-          },
-          {
-            "pid": 125914,
-            "label": "준우 영상통화"
-          }
-        ],
-        "end": "2026-12-24 23:59"
-      },
-      {
-        "id": "applemusic_lun8_1224_offline",
-        "name": "[12/24 대면 팬사인회] 루네이트 (LUN8) - 4TH MINI ALBUM [Off the Grid]",
-        "products": [
-          {
-            "pid": 125878,
-            "label": "대면 팬사인회"
-          }
-        ],
-        "end": "2026-12-24 23:59"
-      },
-      {
-        "id": "applemusic_ourbirthday_1226_videocall",
-        "name": "[12/26 영상통화] OURBIRTHDAY (아워벌스데이) - 1st Single Album [Our Birthday] PHOTOBOOK VER.",
-        "products": [
-          {
-            "pid": 125962,
-            "label": "단체 영상통화"
-          }
-        ],
-        "end": "2026-12-12 23:59"
-      },
-      {
-        "id": "applemusic_ourbirthday_1226_offline",
-        "name": "[12/26 대면 팬사인회] OURBIRTHDAY (아워벌스데이) - 1st Single Album [Our Birthday] PHOTOBOOK VER.",
-        "products": [
-          {
-            "pid": 125986,
-            "label": "대면 팬사인회"
-          }
-        ],
-        "end": "2026-12-12 23:59"
-      },
-      {
-        "id": "applemusic_ourbirthday_1226_diy",
-        "name": "[12/26 DIY 무드등 만들기] OURBIRTHDAY (아워벌스데이) - 1st Single Album [Our Birthday] PHOTOBOOK VER.",
-        "products": [
-          {
-            "pid": 125965,
-            "label": "DIY 무드등 1"
-          },
-          {
-            "pid": 125968,
-            "label": "DIY 무드등 2"
-          },
-          {
-            "pid": 125971,
-            "label": "DIY 무드등 3"
-          },
-          {
-            "pid": 125974,
-            "label": "DIY 무드등 4"
-          },
-          {
-            "pid": 125977,
-            "label": "DIY 무드등 5"
-          },
-          {
-            "pid": 125980,
-            "label": "DIY 무드등 6"
-          },
-          {
-            "pid": 125983,
-            "label": "DIY 무드등 7"
-          }
-        ],
-        "end": "2026-12-12 23:59"
-      },
-      {
-        "id": "applemusic_artms_1226_videocall",
-        "name": "[12/26 영상통화] ARTMS - [Hyper-Ego]",
-        "products": [
-          {
-            "pid": 124972,
-            "label": "희진 영상통화"
-          },
-          {
-            "pid": 124969,
-            "label": "김립 영상통화"
-          },
-          {
-            "pid": 124966,
-            "label": "진솔 영상통화"
-          },
-          {
-            "pid": 124960,
-            "label": "최리 영상통화"
-          }
-        ],
-        "end": "2026-12-14 23:59"
-      },
-      {
-        "id": "applemusic_artms_1226_groupvc",
-        "name": "[12/26 단체 영상통화] ARTMS - [Hyper-Ego]",
-        "products": [
-          {
-            "pid": 124975,
-            "label": "단체 영상통화"
-          }
-        ],
-        "end": "2026-12-14 23:59"
-      },
-      {
-        "id": "applemusic_artms_1226_offline",
-        "name": "[12/26 대면] ARTMS - [Hyper-Ego]",
-        "products": [
-          {
-            "pid": 124978,
-            "label": "대면 팬사인회"
-          }
-        ],
-        "end": "2026-12-14 23:59"
-      }
-    ]
-  },
-  "starriverEvery": 10,
-  "musicartEvery": 10,
-  "yizhiyuEvery": 10,
-  "noveraEvery": 10,
-  "weidianEvery": 10,
-  "kpopnaraEvery": 10,
-  "beatroadEvery": 10,
-  "starriver": {
-    "_note": "StarRiver(星河集美)库存型:签售商品(goodsType=20)销量被官方隐藏(isShowSalesNum=false),只能用 SKU 库存推定。sales = cap(见过的最大库存) − 当前库存,按 SKU=成员拆分(同活动多地址版本按成员名合并)。全部 SKU 库存一致时疑似共享池,自动回退为整商品一行。手动登记 goodsId 为主(活动详情页 URL 或 H5 商品 id),autoDiscover=true 时扫活动列表自动发现。",
-    "autoDiscover": true,
-    "discoverPages": 3,
-    "events": [
-      {
-        "id": "starriver_modyssey_shanghai3_groupd",
-        "name": "(Group D) MODYSSEY - Mini Series 1 [2.Multitude: How We Bloom] Shanghai Off-Line Signature Meeting 3.0",
-        "products": [
-          {
-            "goodsId": "730727855285374977",
-            "label": "団体 (Korea Address)"
-          },
-          {
-            "goodsId": "730727454171500545",
-            "label": "団体 (Mainland Address)"
-          }
-        ],
-        "end": "2026-12-10 23:59"
-      },
-      {
-        "id": "starriver_ourbirthday_videocall9",
-        "name": "OURBIRTHDAY - 1st Single Album [Our Birthday] Video Call Event 9.0 (Group)",
-        "products": [
-          {
-            "goodsId": "731503371038789633",
-            "label": "団体 1"
-          },
-          {
-            "goodsId": "731503033338597377",
-            "label": "団体 2"
-          }
-        ],
-        "end": "2026-12-12 23:59"
-      },
-      {
-        "id": "starriver_modyssey_shanghai4_groupab",
-        "name": "(Group A/B) MODYSSEY Shanghai 4.0 対面",
-        "products": [
-          {
-            "goodsId": "731445445691486209",
-            "label": "団体 (Korea Address)"
-          },
-          {
-            "goodsId": "731444976810242049",
-            "label": "団体 (Mainland Address)"
-          }
-        ],
-        "end": "2026-12-14 23:59"
-      },
-      {
-        "id": "starriver_modyssey_shanghai4_groupc",
-        "name": "(Group C) MODYSSEY Shanghai 4.0 7V1 Photo",
-        "products": [
-          {
-            "goodsId": "731446308594036737",
-            "label": "団体 (Korea Address)"
-          },
-          {
-            "goodsId": "731445944444555265",
-            "label": "団体 (Mainland Address)"
-          }
-        ],
-        "end": "2026-12-14 23:59"
-      },
-      {
-        "id": "starriver_modyssey_shanghai4_groupd",
-        "name": "(Group D) MODYSSEY Shanghai 4.0 1V1 Photo",
-        "products": [
-          {
-            "goodsId": "731447461322993665",
-            "label": "団体 (Korea Address)"
-          },
-          {
-            "goodsId": "731446861474598913",
-            "label": "団体 (Mainland Address)"
-          }
-        ],
-        "end": "2026-12-14 23:59"
-      },
-      {
-        "id": "starriver_modyssey_shanghai4_groupe",
-        "name": "(Group E) MODYSSEY Shanghai 4.0 1V1 Tea Party",
-        "products": [
-          {
-            "goodsId": "731448529842900992",
-            "label": "団体 (Korea Address)"
-          },
-          {
-            "goodsId": "731448144663187456",
-            "label": "団体 (Mainland Address)"
-          }
-        ],
-        "end": "2026-12-14 23:59"
-      }
-    ]
-  },
-  "musicart": {
-    "_note": "MusicArt(Makeshop)库存型:商品页 JS 的 sto_real_stock を追跡。sto_unlimit='Y'(无限库存)の商品は自動でスキップされ追跡対象にならない。商品级库存のみ(选项级非公开)なので label は団体/バージョン名。签售应募は通常『期间内购买普通专辑商品』形式なので、追う商品はその专辑商品本身。branduid は商品ページ URL の数字。",
-    "events": []
-  },
-  "yizhiyu": {
-    "_note": "Yizhiyu(一直娱 withfans)库存型:公式 Web 端と同じ署名方式の商品详情 API で surplus_no(剩余库存)を取得。sale_no はマスクされ销量は取れないため sales = cap − surplus_no の推定。商品=购买单位なので、成员別は成员ごとの商品(securityProductId)を分けて登记する。既存の个别在库监控(别 cron)とは独立。",
-    "events": [
-      {
-        "id": "yizhiyu_tws_tous_foshan2_offline",
-        "name": "TWS [TO US] 佛山 2nd 対面サイン会",
-        "products": [
-          {
-            "productId": "E5D1139D19725A39",
-            "label": "TWS 団体"
-          }
-        ],
-        "end": "2026-12-16 23:59"
-      },
-      {
-        "id": "yizhiyu_tws_tous_videocall7",
-        "name": "TWS [TO US] 一直娱 第7场 ヨントン",
-        "products": [
-          {
-            "productId": "B08CF73527ADEB10",
-            "label": "YOUNGJAE ヨントン"
-          },
-          {
-            "productId": "E4B278E8A0ED1A0A",
-            "label": "HANJIN ヨントン"
-          },
-          {
-            "productId": "E3F4FFD5263131F5",
-            "label": "SHINYU ヨントン"
-          },
-          {
-            "productId": "CF6B90180940F0D3",
-            "label": "KYUNGMIN ヨントン"
-          },
-          {
-            "productId": "82E93C66E852AA8F",
-            "label": "JIHOON ヨントン"
-          },
-          {
-            "productId": "677004365A989517",
-            "label": "DOHOON ヨントン"
-          }
-        ],
-        "end": "2026-12-16 23:59"
-      },
-      {
-        "id": "yizhiyu_p1harmony_blowup_videocall2",
-        "name": "P1Harmony [BLOW UP] 一直娱 第2场 ヨントン",
-        "products": [
-          {
-            "productId": "88018E509BD1ACB1",
-            "label": "KEEHO ヨントン"
-          },
-          {
-            "productId": "15F02895BAB69E90",
-            "label": "THEO ヨントン"
-          },
-          {
-            "productId": "800D7AB3D1B7812E",
-            "label": "JIUNG ヨントン"
-          },
-          {
-            "productId": "FDBA86EC36D63495",
-            "label": "INTAK ヨントン"
-          },
-          {
-            "productId": "BD98C85533974A5C",
-            "label": "SOUL ヨントン"
-          },
-          {
-            "productId": "0877F44E7011A010",
-            "label": "JONGSEOB ヨントン"
-          }
-        ],
-        "end": "2026-12-17 23:59"
-      }
-    ]
-  },
-  "novera": {
-    "_note": "NOVERA(shop.novera.town)库存型:商品页 RSC 埋め込み JSON の stockQuantity(商品级库存)と optionCombinations[].stock(选项别库存)を追跡。sales = cap(见过的最大库存) − 当前库存。maxPurchaseCount は注文上限なので使わない。成员选择式の回は optionCombinations が成员名で分かれる(全组合の库存が完全一致する場合は共享プールとみなし団体1行にフォールバック)。productId は商品页 URL /products/<数字>。",
-    "events": []
-  },
-  "weidian": {
-    "_note": "Weidian(微店)销量型优先:店铺前台 thor API(ares/shop.getItemsInShop)で buyNum(累计销量)と itemSkuList[].sold(SKU别销量)を直接取得。商品が店铺リストに無い(下架済み等)場合は detail/getItemInfo の库存で cap 推定にフォールバック(その場合のみ data/weidian_state.json を使用)。splitBySku=false で商品级 buyNum の1行のみ。shopId は店铺 URL shop<数字> の数字、itemId は商品页 URL の itemID。",
-    "events": []
-  },
-  "kpopnara": {
-    "_note": "KPOP NARA(shop.kpopnara.com, Shopify)库存型:商品页 HTML 内の在库アプリ(Restock Rocket)埋め込み variantsInventoryQuantity{variantId: 数量 or null}を追跡。null のバリアントはスキップ。sales = cap(variantId别の最大库存) − 当前库存。メンバー別バリアントは無く、既定は全バリアント合算の商品1行。products[].variants に {id, label} を書くとバリアント別行に分けられる。handle は商品 URL /products/ の後ろの部分。",
-    "events": []
-  },
-  "beatroad": {
-    "_note": "Beatroad(beatroad.co.kr, Cafe24)库存型:商品页(detail.html?product_no=)埋め込みの Cafe24 option_stock_data(选项组合别 stock_number)を追跡。use_stock_original='T'(在庫管理ON)の组合だけが対象で、在庫フィールドの無い通常商品は自動スキップ。sales = cap(见过的最大库存) − 当前库存。MEMBER 选项がある回は成员别に分かれるが、全组合の在庫が完全一致する場合は共享プールとみなし団体1行にフォールバック。productNo は商品页 URL の数字。",
-    "events": [
-      {
-        "id": "beatroad_82major_heat_fansign3",
-        "name": "82MAJOR [HEAT] Beatroad 対面 3차",
-        "products": [
-          {
-            "productNo": 12131,
-            "label": "82MAJOR 対面"
-          }
-        ],
-        "end": "2026-12-15 23:59"
-      },
-      {
-        "id": "beatroad_82major_heat_videocall3",
-        "name": "82MAJOR [HEAT] Beatroad ヨントン 3차",
-        "products": [
-          {
-            "productNo": 12132,
-            "label": "82MAJOR ヨントン"
-          }
-        ],
-        "end": "2026-12-15 23:59"
-      },
-      {
-        "id": "beatroad_82major_heat_photo3",
-        "name": "82MAJOR [HEAT] Beatroad 1:1フォト 3차",
-        "products": [
-          {
-            "productNo": 12133,
-            "label": "82MAJOR フォト"
-          }
-        ],
-        "end": "2026-12-15 23:59"
-      }
-    ]
-  },
-  "musicplantEvery": 60,
-  "musicplant": {
-    "_note": "MusicPlant グローバル(musicplant.co JP / musicplant.cn CN は同一xidでsell_count共有)商品ページ内JSONのsell_countを追跡。韓国サイト(www.musicplant.co.kr)は別カタログで数字なし=下限。オプション選択式の回は商品全体の合計になる可能性あり。",
-    "countField": "sell_count",
-    "autoDiscover": false,
-    "events": [
-      {
-        "id": "musicplant_wendy_0102_event",
-        "name": "[1/2 Event] WENDY - Gleam Hour (Video Call/Offline option)",
-        "products": [
-          {
-            "pid": 23704,
-            "label": "WENDY 1/2 Event"
-          }
-        ],
-        "end": "2027-01-02 23:59"
-      },
-      {
-        "id": "musicplant_ald1_1227_offline",
-        "name": "[12/27 OFFLINE] ALPHA DRIVE ONE - [UNBREAKABLE]",
-        "products": [
-          {
-            "pid": 23701,
-            "label": "ALD1 12/27 対面"
-          }
-        ],
-        "end": "2026-12-14 23:59"
-      },
-      {
-        "id": "musicplant_ald1_1227_videocall",
-        "name": "[12/27 1:1 VIDEO CALL] ALPHA DRIVE ONE - [UNBREAKABLE]",
-        "products": [
-          {
-            "pid": 23698,
-            "label": "ALD1 12/27 ヨントン"
-          }
-        ],
-        "end": "2026-12-14 23:59"
-      }
-    ]
+   }
+  ],
+  "goods": [],
+  "excludeEvents": [
+   "44553792"
+  ],
+  "memberAliases": {
+   "카이": "KAI",
+   "세훈": "SEHUN"
   }
+ },
+ "analysis": {
+  "slots": 30,
+  "phiLow": 0.55,
+  "phiHigh": 0.75,
+  "bigThreshold": 10
+ },
+ "musicndrama": {
+  "_note": "云端经 MND_PROXY(日本ISP住宅代理)抓 musicndrama,绕开机房IP封锁",
+  "events": []
+ },
+ "fanme": {
+  "_note": "fanme(Shopline)公开 check_stock 接口;每成员每类型独立商品=分成员 cut。云端若被封用 FANME_PROXY",
+  "events": []
+ },
+ "applemusicEvery": 10,
+ "applemusic": {
+  "_note": "Apple Music 글로벌스토어(en.applemusic.co.kr) 상품 페이지 내장 JSON의 sell_count(누적 판매수)를 추적. 멤버별 상품=멤버별 pid. pid는 en 사이트에서 앨범명으로 검색하면 멤버별 상품이 나옴. countField는 sell_count / makeshop_sell_count 중 선택(기본 sell_count). autoDiscover=true면 카테고리 페이지를 스캔해 팬사인 상품을 자동 발견하지만, 영상통화 멤버 상품은 카테고리에 일부만 노출되므로 중요한 회차는 수동 등록 권장.",
+  "countField": "sell_count",
+  "autoDiscover": false,
+  "discoverCategories": [
+   101,
+   1519
+  ],
+  "discoverPages": 3,
+  "events": [
+   {
+    "id": "applemusic_lun8_1224_videocall",
+    "name": "[12/24 영상통화] 루네이트 (LUN8) - 4TH MINI ALBUM [Off the Grid]",
+    "products": [
+     {
+      "pid": 125899,
+      "label": "이안 영상통화"
+     },
+     {
+      "pid": 125902,
+      "label": "타쿠마 영상통화"
+     },
+     {
+      "pid": 125905,
+      "label": "유우마 영상통화"
+     },
+     {
+      "pid": 125908,
+      "label": "진수 영상통화"
+     },
+     {
+      "pid": 125911,
+      "label": "카엘 영상통화"
+     },
+     {
+      "pid": 125914,
+      "label": "준우 영상통화"
+     }
+    ],
+    "end": "2026-12-24 23:59"
+   },
+   {
+    "id": "applemusic_lun8_1224_offline",
+    "name": "[12/24 대면 팬사인회] 루네이트 (LUN8) - 4TH MINI ALBUM [Off the Grid]",
+    "products": [
+     {
+      "pid": 125878,
+      "label": "대면 팬사인회"
+     }
+    ],
+    "end": "2026-12-24 23:59"
+   },
+   {
+    "id": "applemusic_ourbirthday_1226_videocall",
+    "name": "[12/26 영상통화] OURBIRTHDAY (아워벌스데이) - 1st Single Album [Our Birthday] PHOTOBOOK VER.",
+    "products": [
+     {
+      "pid": 125962,
+      "label": "단체 영상통화"
+     }
+    ],
+    "end": "2026-12-12 23:59"
+   },
+   {
+    "id": "applemusic_ourbirthday_1226_offline",
+    "name": "[12/26 대면 팬사인회] OURBIRTHDAY (아워벌스데이) - 1st Single Album [Our Birthday] PHOTOBOOK VER.",
+    "products": [
+     {
+      "pid": 125986,
+      "label": "대면 팬사인회"
+     }
+    ],
+    "end": "2026-12-12 23:59"
+   },
+   {
+    "id": "applemusic_ourbirthday_1226_diy",
+    "name": "[12/26 DIY 무드등 만들기] OURBIRTHDAY (아워벌스데이) - 1st Single Album [Our Birthday] PHOTOBOOK VER.",
+    "products": [
+     {
+      "pid": 125965,
+      "label": "DIY 무드등 1"
+     },
+     {
+      "pid": 125968,
+      "label": "DIY 무드등 2"
+     },
+     {
+      "pid": 125971,
+      "label": "DIY 무드등 3"
+     },
+     {
+      "pid": 125974,
+      "label": "DIY 무드등 4"
+     },
+     {
+      "pid": 125977,
+      "label": "DIY 무드등 5"
+     },
+     {
+      "pid": 125980,
+      "label": "DIY 무드등 6"
+     },
+     {
+      "pid": 125983,
+      "label": "DIY 무드등 7"
+     }
+    ],
+    "end": "2026-12-12 23:59"
+   },
+   {
+    "id": "applemusic_artms_1226_videocall",
+    "name": "[12/26 영상통화] ARTMS - [Hyper-Ego]",
+    "products": [
+     {
+      "pid": 124972,
+      "label": "희진 영상통화"
+     },
+     {
+      "pid": 124969,
+      "label": "김립 영상통화"
+     },
+     {
+      "pid": 124966,
+      "label": "진솔 영상통화"
+     },
+     {
+      "pid": 124960,
+      "label": "최리 영상통화"
+     }
+    ],
+    "end": "2026-12-14 23:59"
+   },
+   {
+    "id": "applemusic_artms_1226_groupvc",
+    "name": "[12/26 단체 영상통화] ARTMS - [Hyper-Ego]",
+    "products": [
+     {
+      "pid": 124975,
+      "label": "단체 영상통화"
+     }
+    ],
+    "end": "2026-12-14 23:59"
+   },
+   {
+    "id": "applemusic_artms_1226_offline",
+    "name": "[12/26 대면] ARTMS - [Hyper-Ego]",
+    "products": [
+     {
+      "pid": 124978,
+      "label": "대면 팬사인회"
+     }
+    ],
+    "end": "2026-12-14 23:59"
+   },
+   {
+    "id": "applemusic_ateez_1219_videocall",
+    "name": "[12/19 영상통화] 에이티즈 (ATEEZ) - GOLDEN HOUR : Part.6 (DIGIPACK VER.)",
+    "products": [
+     {
+      "pid": 126064,
+      "label": "홍중 영상통화"
+     },
+     {
+      "pid": 126061,
+      "label": "성화 영상통화"
+     },
+     {
+      "pid": 126058,
+      "label": "윤호 영상통화"
+     },
+     {
+      "pid": 126055,
+      "label": "여상 영상통화"
+     },
+     {
+      "pid": 126052,
+      "label": "산 영상통화"
+     },
+     {
+      "pid": 126049,
+      "label": "민기 영상통화"
+     },
+     {
+      "pid": 126046,
+      "label": "우영 영상통화"
+     },
+     {
+      "pid": 126043,
+      "label": "종호 영상통화"
+     }
+    ],
+    "end": "2026-12-20 23:59"
+   },
+   {
+    "id": "applemusic_ateez_1219_offline",
+    "name": "[12/19 대면 팬사인회] 에이티즈 (ATEEZ) - GOLDEN HOUR : Part.6 (DIGIPACK VER.)",
+    "products": [
+     {
+      "pid": 126067,
+      "label": "대면 팬사인회"
+     }
+    ],
+    "end": "2026-12-20 23:59"
+   }
+  ]
+ },
+ "starriverEvery": 10,
+ "musicartEvery": 10,
+ "yizhiyuEvery": 10,
+ "noveraEvery": 10,
+ "weidianEvery": 10,
+ "kpopnaraEvery": 10,
+ "beatroadEvery": 10,
+ "starriver": {
+  "_note": "StarRiver(星河集美)库存型:签售商品(goodsType=20)销量被官方隐藏(isShowSalesNum=false),只能用 SKU 库存推定。sales = cap(见过的最大库存) − 当前库存,按 SKU=成员拆分(同活动多地址版本按成员名合并)。全部 SKU 库存一致时疑似共享池,自动回退为整商品一行。手动登记 goodsId 为主(活动详情页 URL 或 H5 商品 id),autoDiscover=true 时扫活动列表自动发现。",
+  "autoDiscover": true,
+  "discoverPages": 3,
+  "events": [
+   {
+    "id": "starriver_modyssey_shanghai3_groupd",
+    "name": "(Group D) MODYSSEY - Mini Series 1 [2.Multitude: How We Bloom] Shanghai Off-Line Signature Meeting 3.0",
+    "products": [
+     {
+      "goodsId": "730727855285374977",
+      "label": "団体 (Korea Address)"
+     },
+     {
+      "goodsId": "730727454171500545",
+      "label": "団体 (Mainland Address)"
+     }
+    ],
+    "end": "2026-12-10 23:59"
+   },
+   {
+    "id": "starriver_ourbirthday_videocall9",
+    "name": "OURBIRTHDAY - 1st Single Album [Our Birthday] Video Call Event 9.0 (Group)",
+    "products": [
+     {
+      "goodsId": "731503371038789633",
+      "label": "団体 1"
+     },
+     {
+      "goodsId": "731503033338597377",
+      "label": "団体 2"
+     }
+    ],
+    "end": "2026-12-12 23:59"
+   },
+   {
+    "id": "starriver_modyssey_shanghai4_groupab",
+    "name": "(Group A/B) MODYSSEY Shanghai 4.0 対面",
+    "products": [
+     {
+      "goodsId": "731445445691486209",
+      "label": "団体 (Korea Address)"
+     },
+     {
+      "goodsId": "731444976810242049",
+      "label": "団体 (Mainland Address)"
+     }
+    ],
+    "end": "2026-12-14 23:59"
+   },
+   {
+    "id": "starriver_modyssey_shanghai4_groupc",
+    "name": "(Group C) MODYSSEY Shanghai 4.0 7V1 Photo",
+    "products": [
+     {
+      "goodsId": "731446308594036737",
+      "label": "団体 (Korea Address)"
+     },
+     {
+      "goodsId": "731445944444555265",
+      "label": "団体 (Mainland Address)"
+     }
+    ],
+    "end": "2026-12-14 23:59"
+   },
+   {
+    "id": "starriver_modyssey_shanghai4_groupd",
+    "name": "(Group D) MODYSSEY Shanghai 4.0 1V1 Photo",
+    "products": [
+     {
+      "goodsId": "731447461322993665",
+      "label": "団体 (Korea Address)"
+     },
+     {
+      "goodsId": "731446861474598913",
+      "label": "団体 (Mainland Address)"
+     }
+    ],
+    "end": "2026-12-14 23:59"
+   },
+   {
+    "id": "starriver_modyssey_shanghai4_groupe",
+    "name": "(Group E) MODYSSEY Shanghai 4.0 1V1 Tea Party",
+    "products": [
+     {
+      "goodsId": "731448529842900992",
+      "label": "団体 (Korea Address)"
+     },
+     {
+      "goodsId": "731448144663187456",
+      "label": "団体 (Mainland Address)"
+     }
+    ],
+    "end": "2026-12-14 23:59"
+   }
+  ]
+ },
+ "musicart": {
+  "_note": "MusicArt(Makeshop)库存型:商品页 JS 的 sto_real_stock を追跡。sto_unlimit='Y'(无限库存)の商品は自動でスキップされ追跡対象にならない。商品级库存のみ(选项级非公开)なので label は団体/バージョン名。签售应募は通常『期间内购买普通专辑商品』形式なので、追う商品はその专辑商品本身。branduid は商品ページ URL の数字。",
+  "events": []
+ },
+ "yizhiyu": {
+  "_note": "Yizhiyu(一直娱 withfans)库存型:公式 Web 端と同じ署名方式の商品详情 API で surplus_no(剩余库存)を取得。sale_no はマスクされ销量は取れないため sales = cap − surplus_no の推定。商品=购买单位なので、成员別は成员ごとの商品(securityProductId)を分けて登记する。既存の个别在库监控(别 cron)とは独立。",
+  "events": [
+   {
+    "id": "yizhiyu_tws_tous_foshan2_offline",
+    "name": "TWS [TO US] 佛山 2nd 対面サイン会",
+    "products": [
+     {
+      "productId": "E5D1139D19725A39",
+      "label": "TWS 団体"
+     }
+    ],
+    "end": "2026-12-16 23:59"
+   },
+   {
+    "id": "yizhiyu_tws_tous_videocall7",
+    "name": "TWS [TO US] 一直娱 第7场 ヨントン",
+    "products": [
+     {
+      "productId": "B08CF73527ADEB10",
+      "label": "YOUNGJAE ヨントン"
+     },
+     {
+      "productId": "E4B278E8A0ED1A0A",
+      "label": "HANJIN ヨントン"
+     },
+     {
+      "productId": "E3F4FFD5263131F5",
+      "label": "SHINYU ヨントン"
+     },
+     {
+      "productId": "CF6B90180940F0D3",
+      "label": "KYUNGMIN ヨントン"
+     },
+     {
+      "productId": "82E93C66E852AA8F",
+      "label": "JIHOON ヨントン"
+     },
+     {
+      "productId": "677004365A989517",
+      "label": "DOHOON ヨントン"
+     }
+    ],
+    "end": "2026-12-16 23:59"
+   },
+   {
+    "id": "yizhiyu_p1harmony_blowup_videocall2",
+    "name": "P1Harmony [BLOW UP] 一直娱 第2场 ヨントン",
+    "products": [
+     {
+      "productId": "88018E509BD1ACB1",
+      "label": "KEEHO ヨントン"
+     },
+     {
+      "productId": "15F02895BAB69E90",
+      "label": "THEO ヨントン"
+     },
+     {
+      "productId": "800D7AB3D1B7812E",
+      "label": "JIUNG ヨントン"
+     },
+     {
+      "productId": "FDBA86EC36D63495",
+      "label": "INTAK ヨントン"
+     },
+     {
+      "productId": "BD98C85533974A5C",
+      "label": "SOUL ヨントン"
+     },
+     {
+      "productId": "0877F44E7011A010",
+      "label": "JONGSEOB ヨントン"
+     }
+    ],
+    "end": "2026-12-17 23:59"
+   }
+  ]
+ },
+ "novera": {
+  "_note": "NOVERA(shop.novera.town)库存型:商品页 RSC 埋め込み JSON の stockQuantity(商品级库存)と optionCombinations[].stock(选项别库存)を追跡。sales = cap(见过的最大库存) − 当前库存。maxPurchaseCount は注文上限なので使わない。成员选择式の回は optionCombinations が成员名で分かれる(全组合の库存が完全一致する場合は共享プールとみなし団体1行にフォールバック)。productId は商品页 URL /products/<数字>。",
+  "events": []
+ },
+ "weidian": {
+  "_note": "Weidian(微店)销量型优先:店铺前台 thor API(ares/shop.getItemsInShop)で buyNum(累计销量)と itemSkuList[].sold(SKU别销量)を直接取得。商品が店铺リストに無い(下架済み等)場合は detail/getItemInfo の库存で cap 推定にフォールバック(その場合のみ data/weidian_state.json を使用)。splitBySku=false で商品级 buyNum の1行のみ。shopId は店铺 URL shop<数字> の数字、itemId は商品页 URL の itemID。",
+  "events": []
+ },
+ "kpopnara": {
+  "_note": "KPOP NARA(shop.kpopnara.com, Shopify)库存型:商品页 HTML 内の在库アプリ(Restock Rocket)埋め込み variantsInventoryQuantity{variantId: 数量 or null}を追跡。null のバリアントはスキップ。sales = cap(variantId别の最大库存) − 当前库存。メンバー別バリアントは無く、既定は全バリアント合算の商品1行。products[].variants に {id, label} を書くとバリアント別行に分けられる。handle は商品 URL /products/ の後ろの部分。",
+  "events": []
+ },
+ "beatroad": {
+  "_note": "Beatroad(beatroad.co.kr, Cafe24)库存型:商品页(detail.html?product_no=)埋め込みの Cafe24 option_stock_data(选项组合别 stock_number)を追跡。use_stock_original='T'(在庫管理ON)の组合だけが対象で、在庫フィールドの無い通常商品は自動スキップ。sales = cap(见过的最大库存) − 当前库存。MEMBER 选项がある回は成员别に分かれるが、全组合の在庫が完全一致する場合は共享プールとみなし団体1行にフォールバック。productNo は商品页 URL の数字。",
+  "events": [
+   {
+    "id": "beatroad_82major_heat_fansign3",
+    "name": "82MAJOR [HEAT] Beatroad 対面 3차",
+    "products": [
+     {
+      "productNo": 12131,
+      "label": "82MAJOR 対面"
+     }
+    ],
+    "end": "2026-12-15 23:59"
+   },
+   {
+    "id": "beatroad_82major_heat_videocall3",
+    "name": "82MAJOR [HEAT] Beatroad ヨントン 3차",
+    "products": [
+     {
+      "productNo": 12132,
+      "label": "82MAJOR ヨントン"
+     }
+    ],
+    "end": "2026-12-15 23:59"
+   },
+   {
+    "id": "beatroad_82major_heat_photo3",
+    "name": "82MAJOR [HEAT] Beatroad 1:1フォト 3차",
+    "products": [
+     {
+      "productNo": 12133,
+      "label": "82MAJOR フォト"
+     }
+    ],
+    "end": "2026-12-15 23:59"
+   }
+  ]
+ },
+ "musicplantEvery": 60,
+ "musicplant": {
+  "_note": "MusicPlant グローバル(musicplant.co JP / musicplant.cn CN は同一xidでsell_count共有)商品ページ内JSONのsell_countを追跡。韓国サイト(www.musicplant.co.kr)は別カタログで数字なし=下限。オプション選択式の回は商品全体の合計になる可能性あり。",
+  "countField": "sell_count",
+  "autoDiscover": false,
+  "events": [
+   {
+    "id": "musicplant_wendy_0102_event",
+    "name": "[1/2 Event] WENDY - Gleam Hour (Video Call/Offline option)",
+    "products": [
+     {
+      "pid": 23704,
+      "label": "WENDY 1/2 Event"
+     }
+    ],
+    "end": "2027-01-02 23:59"
+   },
+   {
+    "id": "musicplant_ald1_1227_offline",
+    "name": "[12/27 OFFLINE] ALPHA DRIVE ONE - [UNBREAKABLE]",
+    "products": [
+     {
+      "pid": 23701,
+      "label": "ALD1 12/27 対面"
+     }
+    ],
+    "end": "2026-12-14 23:59"
+   },
+   {
+    "id": "musicplant_ald1_1227_videocall",
+    "name": "[12/27 1:1 VIDEO CALL] ALPHA DRIVE ONE - [UNBREAKABLE]",
+    "products": [
+     {
+      "pid": 23698,
+      "label": "ALD1 12/27 ヨントン"
+     }
+    ],
+    "end": "2026-12-14 23:59"
+   }
+  ]
+ }
 }
