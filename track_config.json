@@ -522,6 +522,28 @@
      }
     ],
     "end": "2026-12-14 23:59"
+   },
+   {
+    "id": "musicplant_kickflip_1217_offline",
+    "name": "[12/17 OFFLINE] KickFlip - Mini 5 [KICK OFF THE WALL Pt.1]",
+    "products": [
+     {
+      "pid": 23707,
+      "label": "KickFlip 12/17 対面"
+     }
+    ],
+    "end": "2026-12-15 23:59"
+   },
+   {
+    "id": "musicplant_kickflip_1217_videocall",
+    "name": "[12/17 1:1 VIDEO CALL] KickFlip - Mini 5 [KICK OFF THE WALL Pt.1] (option)",
+    "products": [
+     {
+      "pid": 23710,
+      "label": "KickFlip 12/17 ヨントン"
+     }
+    ],
+    "end": "2026-12-15 23:59"
    }
   ]
  }
