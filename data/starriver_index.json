@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-13T15:15:07+00:00",
+ "updatedAt": "2026-12-13T15:18:05+00:00",
  "platform": {
   "id": "starriver",
   "name": "StarRiver (星河集美)",
@@ -31,7 +31,7 @@
     "platform": "starriver",
     "status": "live",
     "tracked": true,
-    "total": 70,
+    "total": 107,
     "members": 2,
     "hasSummary": false
    },
