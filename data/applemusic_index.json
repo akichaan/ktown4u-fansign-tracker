@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-13T03:26:14+00:00",
+ "updatedAt": "2026-12-13T03:29:01+00:00",
  "platform": {
   "id": "applemusic",
   "name": "Apple Music (en.applemusic.co.kr)",
@@ -82,6 +82,26 @@
     "status": "live",
     "tracked": true,
     "total": 4,
+    "members": 1,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "applemusic_ateez_1219_videocall",
+    "title": "[12/19 영상통화] 에이티즈 (ATEEZ) - GOLDEN HOUR : Part.6 (DIGIPACK VER.)",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 8,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "applemusic_ateez_1219_offline",
+    "title": "[12/19 대면 팬사인회] 에이티즈 (ATEEZ) - GOLDEN HOUR : Part.6 (DIGIPACK VER.)",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
     "members": 1,
     "hasSummary": false
    }
