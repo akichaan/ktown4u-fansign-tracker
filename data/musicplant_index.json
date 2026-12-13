@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-13T14:58:31+00:00",
+ "updatedAt": "2026-12-13T15:01:24+00:00",
  "platform": {
   "id": "musicplant",
   "name": "MusicPlant (musicplant.co)",
@@ -11,8 +11,8 @@
     "platform": "musicplant",
     "status": "live",
     "tracked": true,
-    "total": 64,
-    "members": 1,
+    "total": 0,
+    "members": 0,
     "hasSummary": false
    },
    {
@@ -22,7 +22,7 @@
     "status": "live",
     "tracked": true,
     "total": 0,
-    "members": 1,
+    "members": 0,
     "hasSummary": false
    },
    {
@@ -32,7 +32,7 @@
     "status": "live",
     "tracked": true,
     "total": 0,
-    "members": 1,
+    "members": 0,
     "hasSummary": false
    },
    {
