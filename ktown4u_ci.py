@@ -62,6 +62,7 @@ KPOPNARA_EVERY = int(os.environ.get("KPOPNARA_EVERY", CFG.get("kpopnaraEvery", 1
 BEATROAD_EVERY = int(os.environ.get("BEATROAD_EVERY", CFG.get("beatroadEvery", 10)))  # beatroad 抓取间隔(秒,库存型)
 MUSICPLANT_EVERY = int(os.environ.get("MUSICPLANT_EVERY", CFG.get("musicplantEvery", 60)))  # musicplant 抓取间隔(秒,商品页较大默认60)
 KNOPS_EVERY = int(os.environ.get("KNOPS_EVERY", CFG.get("knpopsEvery", 60)))  # knpops 抓取间隔(秒,库存型)
+KMONSTAR_TW_EVERY = int(os.environ.get("KMONSTAR_TW_EVERY", CFG.get("kmonstarTwEvery", 60)))  # kmonstar台湾版 抓取间隔(秒,销量型)
 GOODS_EVERY = int(os.environ.get("GOODS_EVERY", CFG.get("goodsEvery", 20)))   # k4应募/showcase 抓取间隔(秒)
 NOCOMMIT = os.environ.get("NOCOMMIT") == "1"
 DATADIR = "data"
@@ -835,6 +836,20 @@ def _knpops_thread():
             time.sleep(0.5)
 
 
+def _kmonstar_tw_thread():
+    """kmonstar台湾版 独立线程:每 KMONSTAR_TW_EVERY 秒抓一次(销量型,默认60秒)。"""
+    import kmonstar_tw_ci
+    while not _STOP:
+        t0 = time.time()
+        try:
+            with _io_guard():    # 与 commit_push 互斥
+                kmonstar_tw_ci.main()   # 写 track_kmonstar_tw_*.csv + kmonstar_tw_index.json
+        except Exception as e:
+            print("kmonstar_tw 抓取出错:", e)
+        while not _STOP and time.time() - t0 < KMONSTAR_TW_EVERY:
+            time.sleep(0.5)
+
+
 def _goods_thread():
     """k4 应募/showcase 独立线程:每 GOODS_EVERY 秒抓一次(商品页209KB较重,默认20s),
     不受 k4 主循环 CACHE_LOADING(~75s/轮)阻塞。"""
@@ -916,6 +931,7 @@ def main():
     threading.Thread(target=_beatroad_thread, daemon=True).start()  # beatroad 独立抓取
     threading.Thread(target=_musicplant_thread, daemon=True).start()  # musicplant 独立抓取
     threading.Thread(target=_knpops_thread, daemon=True).start()  # knpops 独立抓取
+    threading.Thread(target=_kmonstar_tw_thread, daemon=True).start()  # kmonstar台湾版 独立抓取
     threading.Thread(target=_musicndrama_thread, daemon=True).start()  # musicndrama 独立
     threading.Thread(target=_commit_thread, daemon=True).start()  # commit/push 独立
     while time.time() < end and not _STOP:
