@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T10:34:11+00:00",
+ "updatedAt": "2026-12-14T10:38:10+00:00",
  "platform": {
   "id": "applemusic",
   "name": "Apple Music (en.applemusic.co.kr)",
@@ -98,6 +98,36 @@
    {
     "eventNo": "applemusic_ateez_1219_offline",
     "title": "[12/19 대면 팬사인회] 에이티즈 (ATEEZ) - GOLDEN HOUR : Part.6 (DIGIPACK VER.)",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "applemusic_nctwish_1223_videocall",
+    "title": "[12/23 영상통화] NCT WISH - 미니 4집 [I SPY] (Disc Pack Ver.)",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 6,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "applemusic_oftheblue_0114_offline",
+    "title": "[2027년1월14일 대면 팬사인회] oftheblue - out of the blue",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "applemusic_oftheblue_0114_groupvc",
+    "title": "[2027년1월14일 단체 영상통화] oftheblue - out of the blue",
     "platform": "applemusic",
     "status": "live",
     "tracked": true,
