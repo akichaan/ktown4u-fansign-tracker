@@ -1,0 +1,20 @@
+{
+ "updatedAt": "2026-12-14T14:32:00+00:00",
+ "platform": {
+  "id": "kmonstar_tw",
+  "name": "K-MONSTAR TW (kmonstar.com.tw)",
+  "supported": true,
+  "events": [
+   {
+    "eventNo": "kmonstar_tw_triples_lovepop_videocall_1223",
+    "title": "tripleS [LOVE&POP] pt.1 kmonstar台湾版 ヨントン 12/23",
+    "platform": "kmonstar_tw",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 13,
+    "hasSummary": false
+   }
+  ]
+ }
+}
