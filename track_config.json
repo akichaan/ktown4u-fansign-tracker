@@ -691,5 +691,22 @@
     "end": "2026-12-18 23:59"
    }
   ]
+ },
+ "kmonstarTwEvery": 60,
+ "kmonstarTw": {
+  "_note": "K-MONSTAR台湾版(kmonstar.com.tw, Cyberbiz)销量型:商品JSON(/products/<handle>.json)のバリアント別 inventory_quantity(イベント商品は初期0からマイナス)と商品単位 total_sold を追跡。sales = max(0,-inventory_quantity)。台湾オンライン分の反映かどうか未確定で、動かない回は判別材料として記録。",
+  "events": [
+   {
+    "id": "kmonstar_tw_triples_lovepop_videocall_1223",
+    "name": "tripleS [LOVE&POP] pt.1 kmonstar台湾版 ヨントン 12/23",
+    "products": [
+     {
+      "handle": "應募-261223-triples-lovepop-pt1-專輯發行紀念視訊簽名會",
+      "label": "tripleS ヨントン"
+     }
+    ],
+    "end": "2026-12-17 23:59"
+   }
+  ]
  }
 }
