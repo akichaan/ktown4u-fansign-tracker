@@ -1,0 +1,30 @@
+{
+ "updatedAt": "2026-12-14T13:29:38+00:00",
+ "platform": {
+  "id": "knpops",
+  "name": "KnPOPS (knpops.com)",
+  "supported": true,
+  "events": [
+   {
+    "eventNo": "knpops_ampersone_pathfinder_videocall",
+    "title": "AMPERS&ONE [PATHFINDER] knpops 1:1ヨントン 12/23",
+    "platform": "knpops",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 6,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "knpops_ampersone_pathfinder_offline",
+    "title": "AMPERS&ONE [PATHFINDER] knpops 対面 12/23",
+    "platform": "knpops",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
+    "hasSummary": false
+   }
+  ]
+ }
+}
