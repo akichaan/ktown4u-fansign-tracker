@@ -643,5 +643,53 @@
     "end": "2026-12-15 23:59"
    }
   ]
+ },
+ "knpopsEvery": 60,
+ "knpops": {
+  "_note": "KnPOPS(knpops.com)库存型:公开AJAX POST /program/_pro.php (_mode=get_pstock, pcode) の在庫数を追跡。httpsは切れることがあるためhttp。成员別は商品別(pcode別)。sales = cap(见过的最大库存) − 当前库存。2026-12-14実測: ヨントン商品は上限値のまま、対面商品は上限から減少しており実在庫の可能性。",
+  "events": [
+   {
+    "id": "knpops_ampersone_pathfinder_videocall",
+    "name": "AMPERS&ONE [PATHFINDER] knpops 1:1ヨントン 12/23",
+    "products": [
+     {
+      "pcode": "I2929-O7818-H0464",
+      "label": "SEUNGMO"
+     },
+     {
+      "pcode": "F0771-U7243-Z7252",
+      "label": "MACKIAH"
+     },
+     {
+      "pcode": "U7672-J7785-T5050",
+      "label": "SIYUN"
+     },
+     {
+      "pcode": "T9819-F2184-S7028",
+      "label": "BRIAN"
+     },
+     {
+      "pcode": "F1899-U6369-I8963",
+      "label": "KYRELL"
+     },
+     {
+      "pcode": "J9873-I2370-L3686",
+      "label": "KAMDEN"
+     }
+    ],
+    "end": "2026-12-18 23:59"
+   },
+   {
+    "id": "knpops_ampersone_pathfinder_offline",
+    "name": "AMPERS&ONE [PATHFINDER] knpops 対面 12/23",
+    "products": [
+     {
+      "pcode": "J2692-U6496-O9428",
+      "label": "AMPERS&ONE 対面"
+     }
+    ],
+    "end": "2026-12-18 23:59"
+   }
+  ]
  }
 }
