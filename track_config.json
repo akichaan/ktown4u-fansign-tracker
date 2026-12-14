@@ -431,6 +431,50 @@
      }
     ],
     "end": "2026-12-17 23:59"
+   },
+   {
+    "id": "yizhiyu_chaeryeong_lovesick_beijing_offline",
+    "name": "CHAERYEONG [Lovesick] 北京 対面サイン会",
+    "products": [
+     {
+      "productId": "B57A7B40172C1A1C",
+      "label": "対面サイン会"
+     }
+    ],
+    "end": "2026-12-18 23:59"
+   },
+   {
+    "id": "yizhiyu_chaeryeong_lovesick_beijing_photo",
+    "name": "CHAERYEONG [Lovesick] 北京 拍照会",
+    "products": [
+     {
+      "productId": "7EB0D016E712E939",
+      "label": "拍照会"
+     }
+    ],
+    "end": "2026-12-18 23:59"
+   },
+   {
+    "id": "yizhiyu_chaeryeong_lovesick_beijing_flower",
+    "name": "CHAERYEONG [Lovesick] 北京 花朵手渡会",
+    "products": [
+     {
+      "productId": "B856BEA7A8E2EF63",
+      "label": "花朵手渡会"
+     }
+    ],
+    "end": "2026-12-18 23:59"
+   },
+   {
+    "id": "yizhiyu_chaeryeong_lovesick_videocall",
+    "name": "CHAERYEONG [Lovesick] ヨントンサイン会",
+    "products": [
+     {
+      "productId": "455C7F0A685F071E",
+      "label": "ヨントン"
+     }
+    ],
+    "end": "2026-12-18 23:59"
    }
   ]
  },
