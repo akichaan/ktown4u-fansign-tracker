@@ -245,6 +245,37 @@
      }
     ],
     "end": "2026-12-20 23:59"
+   },
+   {
+    "id": "applemusic_nctwish_1223_videocall",
+    "name": "[12/23 영상통화] NCT WISH - 미니 4집 [I SPY] (Disc Pack Ver.)",
+    "products": [
+     {
+      "pid": 126010,
+      "label": "SION"
+     },
+     {
+      "pid": 125998,
+      "label": "RIKU"
+     },
+     {
+      "pid": 126007,
+      "label": "YUSHI"
+     },
+     {
+      "pid": 126004,
+      "label": "JAEHEE"
+     },
+     {
+      "pid": 125995,
+      "label": "RYO"
+     },
+     {
+      "pid": 126001,
+      "label": "SAKUYA"
+     }
+    ],
+    "end": "2026-12-17 23:59"
    }
   ]
  },
