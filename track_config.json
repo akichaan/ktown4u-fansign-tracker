@@ -750,6 +750,19 @@
      }
     ],
     "end": "2026-12-23 23:59"
+   },
+   {
+    "id": "koreepop_changmin_taipei_photo",
+    "name": "MAX CHANGMIN 台北ポラロイド会 koreepop",
+    "products": [
+     {
+      "handle": "max-changmin-the-3rd-mini-albumall-of-my-life-fansign-in-taipei-20261214121701",
+      "label": "MAX CHANGMIN 台北 ポラ",
+      "base": "https://www.koreepop.com",
+      "path": "/zh-TW/products/"
+     }
+    ],
+    "end": "2026-12-31 23:59"
    }
   ]
  }
