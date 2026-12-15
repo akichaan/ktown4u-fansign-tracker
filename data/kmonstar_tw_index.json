@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15T07:14:39+00:00",
+ "updatedAt": "2026-12-15T07:16:35+00:00",
  "platform": {
   "id": "kmonstar_tw",
   "name": "K-MONSTAR TW (kmonstar.com.tw)",
@@ -13,6 +13,46 @@
     "tracked": true,
     "total": 25,
     "members": 13,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "kmonstar_tw_ourbirthday_taipei_fansign_0102",
+    "title": "OURBIRTHDAY 台北 対面サイン会 1/2 kmonstar台湾版",
+    "platform": "kmonstar_tw",
+    "status": "live",
+    "tracked": true,
+    "total": 2,
+    "members": 1,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "kmonstar_tw_ourbirthday_taipei_polaroid11_0102",
+    "title": "OURBIRTHDAY 台北 1:1ポラロイド 1/2 kmonstar台湾版",
+    "platform": "kmonstar_tw",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 7,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "kmonstar_tw_ourbirthday_taipei_polaroid71_0102",
+    "title": "OURBIRTHDAY 台北 7:1ポラロイド 1/2 kmonstar台湾版",
+    "platform": "kmonstar_tw",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "koreepop_changmin_taipei_photo",
+    "title": "MAX CHANGMIN 台北ポラロイド会 koreepop",
+    "platform": "kmonstar_tw",
+    "status": "live",
+    "tracked": true,
+    "total": 11,
+    "members": 1,
     "hasSummary": false
    }
   ]
