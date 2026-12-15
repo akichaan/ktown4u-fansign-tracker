@@ -60,8 +60,8 @@ def load_json(p, d):
         return d
 
 
-def fetch_product(handle):
-    url = BASE + "/products/" + urllib.parse.quote(handle) + ".json"
+def fetch_product(handle, base=None, path=None):
+    url = (base or BASE) + (path or "/products/") + urllib.parse.quote(handle) + ".json"
     last_err = None
     for _ in range(3):
         try:
@@ -85,7 +85,7 @@ def fetch_agg(ev):
 
     def _fetch(p):
         try:
-            return p, fetch_product(p["handle"])
+            return p, fetch_product(p["handle"], p.get("base"), p.get("path"))
         except Exception as e:
             print(f"  kmonstar_tw {p.get('handle')} 抓取失败: {e}")
             return p, None
