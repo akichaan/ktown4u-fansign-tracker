@@ -641,6 +641,17 @@
      }
     ],
     "end": "2026-12-15 23:59"
+   },
+   {
+    "id": "musicplant_hanbin_1227_event",
+    "name": "[12/27 EVENT] SUNG HANBIN - DEAD:ALIVE (Offline/Video Call option)",
+    "products": [
+     {
+      "pid": 23725,
+      "label": "SUNG HANBIN 12/27 Event"
+     }
+    ],
+    "end": "2026-12-18 23:59"
    }
   ]
  },
