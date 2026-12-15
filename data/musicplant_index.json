@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15T03:50:27+00:00",
+ "updatedAt": "2026-12-15T03:53:59+00:00",
  "platform": {
   "id": "musicplant",
   "name": "MusicPlant (musicplant.co)",
@@ -53,6 +53,16 @@
     "tracked": true,
     "total": 0,
     "members": 0,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "musicplant_hanbin_1227_event",
+    "title": "[12/27 EVENT] SUNG HANBIN - DEAD:ALIVE (Offline/Video Call option)",
+    "platform": "musicplant",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
     "hasSummary": false
    }
   ]
