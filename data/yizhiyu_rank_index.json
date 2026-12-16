@@ -1,0 +1,30 @@
+{
+ "updatedAt": "2026-12-16T04:12:44+00:00",
+ "platform": {
+  "id": "yizhiyu_rank",
+  "name": "Yizhiyu Rank (一直娱 专题销量順位・相対信号)",
+  "supported": true,
+  "events": [
+   {
+    "eventNo": "yizhiyu_rank_tws_tous_videocall7",
+    "title": "TWS [TO US] 一直娱 第7场 ヨントン 专题销量順位",
+    "platform": "yizhiyu_rank",
+    "status": "live",
+    "tracked": true,
+    "total": -82,
+    "members": 6,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "yizhiyu_rank_p1harmony_blowup_videocall2",
+    "title": "P1Harmony [BLOW UP] 一直娱 第2场 ヨントン 专题销量順位",
+    "platform": "yizhiyu_rank",
+    "status": "live",
+    "tracked": true,
+    "total": -43,
+    "members": 6,
+    "hasSummary": false
+   }
+  ]
+ }
+}
