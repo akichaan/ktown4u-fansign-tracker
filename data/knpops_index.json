@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T11:31:08+00:00",
+ "updatedAt": "2026-12-16T11:36:09+00:00",
  "platform": {
   "id": "knpops",
   "name": "KnPOPS (knpops.com)",
@@ -21,7 +21,7 @@
     "platform": "knpops",
     "status": "live",
     "tracked": true,
-    "total": 336,
+    "total": 348,
     "members": 1,
     "hasSummary": false
    }
