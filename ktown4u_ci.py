@@ -63,6 +63,7 @@ BEATROAD_EVERY = int(os.environ.get("BEATROAD_EVERY", CFG.get("beatroadEvery", 1
 MUSICPLANT_EVERY = int(os.environ.get("MUSICPLANT_EVERY", CFG.get("musicplantEvery", 60)))  # musicplant 抓取间隔(秒,商品页较大默认60)
 KNOPS_EVERY = int(os.environ.get("KNOPS_EVERY", CFG.get("knpopsEvery", 60)))  # knpops 抓取间隔(秒,库存型)
 KMONSTAR_TW_EVERY = int(os.environ.get("KMONSTAR_TW_EVERY", CFG.get("kmonstarTwEvery", 60)))  # kmonstar台湾版 抓取间隔(秒,销量型)
+YIZHIYU_RANK_EVERY = int(os.environ.get("YIZHIYU_RANK_EVERY", CFG.get("yizhiyuRankEvery", 300)))  # yizhiyu专题销量順位 抓取间隔(秒,相対信号)
 GOODS_EVERY = int(os.environ.get("GOODS_EVERY", CFG.get("goodsEvery", 20)))   # k4应募/showcase 抓取间隔(秒)
 NOCOMMIT = os.environ.get("NOCOMMIT") == "1"
 DATADIR = "data"
@@ -850,6 +851,20 @@ def _kmonstar_tw_thread():
             time.sleep(0.5)
 
 
+def _yizhiyu_rank_thread():
+    """yizhiyu专题销量順位 独立线程:每 YIZHIYU_RANK_EVERY 秒抓一次(相対信号,默认300秒)。"""
+    import yizhiyu_rank_ci
+    while not _STOP:
+        t0 = time.time()
+        try:
+            with _io_guard():    # 与 commit_push 互斥
+                yizhiyu_rank_ci.main()   # 写 track_yizhiyu_rank_*.csv + yizhiyu_rank_index.json
+        except Exception as e:
+            print("yizhiyu_rank 抓取出错:", e)
+        while not _STOP and time.time() - t0 < YIZHIYU_RANK_EVERY:
+            time.sleep(0.5)
+
+
 def _goods_thread():
     """k4 应募/showcase 独立线程:每 GOODS_EVERY 秒抓一次(商品页209KB较重,默认20s),
     不受 k4 主循环 CACHE_LOADING(~75s/轮)阻塞。"""
@@ -932,6 +947,7 @@ def main():
     threading.Thread(target=_musicplant_thread, daemon=True).start()  # musicplant 独立抓取
     threading.Thread(target=_knpops_thread, daemon=True).start()  # knpops 独立抓取
     threading.Thread(target=_kmonstar_tw_thread, daemon=True).start()  # kmonstar台湾版 独立抓取
+    threading.Thread(target=_yizhiyu_rank_thread, daemon=True).start()  # yizhiyu专题销量順位 独立抓取
     threading.Thread(target=_musicndrama_thread, daemon=True).start()  # musicndrama 独立
     threading.Thread(target=_commit_thread, daemon=True).start()  # commit/push 独立
     while time.time() < end and not _STOP:
