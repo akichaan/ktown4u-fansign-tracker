@@ -21,6 +21,8 @@ kmonstar台湾版(K-MONSTAR, kmonstar.com.tw / Cyberbiz)抓取器 —— 销量�
 import csv
 import json
 import os
+import queue
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -124,31 +126,51 @@ def last_sales(path):
     return prev
 
 
-def poll_event(ev):
+def fetch_event(ev):
+    """取得だけ(ネットワーク)。ロック外で呼ぶ。行は pending 台帳へ先行記帳するので、
+    書き込みが commit 待ちで遅れても、プロセスが死んでも行は失われない
+    (delta は書き込み/合流時に pending.normalize が再計算する)。"""
     eid = ev["id"]
     path = os.path.join(DATADIR, f"track_{eid}.csv")
-    prev = last_sales(path)
     ts = datetime.now(BJ).isoformat(timespec="seconds")
-    new = not os.path.exists(path) or os.path.getsize(path) == 0
     agg = fetch_agg(ev)
-    rows, total = [], 0
-    for member, sold in agg.items():
-        last = prev.get(member)
-        rows.append({"time": ts, "member": member, "sales": sold,
-                     "delta": "" if last is None else sold - last})
-        total += sold
+    if _pending:
+        for member, sold in agg.items():
+            _pending.add(path, [ts, member, sold, ""])
+    return {"ev": ev, "ts": ts, "agg": agg}
+
+
+def write_event(snap):
+    """書き込みだけ。呼び出し側が _io_guard() の中で呼ぶこと。
+    pending.normalize は (time,member) で重複排除し delta を再計算するので、
+    commit 側 reconcile が先に行を入れていても二重にならない。"""
+    ev, ts, agg = snap["ev"], snap["ts"], snap["agg"]
+    eid = ev["id"]
+    path = os.path.join(DATADIR, f"track_{eid}.csv")
+    rows = [[ts, member, sold, ""] for member, sold in agg.items()]
+    total = sum(agg.values())
     if rows:
-        with open(path, "a", newline="", encoding="utf-8-sig") as f:
-            w = csv.writer(f)
-            if new:
-                w.writerow(["time", "member", "sales", "delta"])
-            for r in rows:
-                w.writerow([r["time"], r["member"], r["sales"], r["delta"]])
-                if _pending:
-                    _pending.add(path, [r["time"], r["member"], r["sales"], r["delta"]])
+        if _pending:
+            _pending.normalize(path, rows)
+        else:
+            prev = last_sales(path)
+            new = not os.path.exists(path) or os.path.getsize(path) == 0
+            with open(path, "a", newline="", encoding="utf-8-sig") as f:
+                w = csv.writer(f)
+                if new:
+                    w.writerow(["time", "member", "sales", "delta"])
+                for r in rows:
+                    last = prev.get(r[1])
+                    w.writerow([r[0], r[1], r[2],
+                                "" if last is None else r[2] - last])
     return {"eventNo": eid, "title": ev.get("name", eid),
             "platform": "kmonstar_tw", "status": "live", "tracked": True,
             "total": total, "members": len(rows), "hasSummary": False}
+
+
+def poll_event(ev):
+    """互換用: 取得+書き込みを続けて行う(単体実行・旧呼び出し用)。"""
+    return write_event(fetch_event(ev))
 
 
 def ended_entry(ev):
@@ -164,21 +186,63 @@ def load_events():
     return load_json("track_config.json", {}).get("kmonstarTw", {}).get("events", [])
 
 
-def main():
-    events = load_events()
-    print(f"[kmonstar_tw] 启动 events={len(events)} 代理={'已启用' if _PROXY else '直连'}")
-    if not events:
-        return
-    summary = [ended_entry(ev) if ev.get("ended") else poll_event(ev)
-               for ev in events]
+_WRITE_Q = queue.Queue(maxsize=240)   # 60秒間隔で約4時間分。満杯時のみ取得側が待つ
+_WRITER_LOCK = threading.Lock()
+_WRITER_STARTED = False
+
+
+def _write_cycle(snaps):
+    summary = [ended_entry(s["ev"]) if s.get("ended") else write_event(s)
+               for s in snaps]
     idx = {"updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "platform": {"id": "kmonstar_tw",
                         "name": "K-MONSTAR TW (kmonstar.com.tw)",
                         "supported": True, "events": summary}}
     json.dump(idx, open(os.path.join(DATADIR, "kmonstar_tw_index.json"), "w",
                         encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("kmonstar_tw 抓取完成:",
-          [(s["title"], "total=" + str(s["total"]), s["members"]) for s in summary])
+    print("kmonstar_tw 書き込み完了:",
+          [(x["title"], "total=" + str(x["total"]), x["members"]) for x in summary],
+          "queue=", _WRITE_Q.qsize())
+
+
+def _writer(guard):
+    while True:
+        snaps = _WRITE_Q.get()
+        try:
+            with guard():
+                _write_cycle(snaps)
+        except Exception as e:
+            print("kmonstar_tw 書き込み出错:", e)
+        finally:
+            _WRITE_Q.task_done()
+
+
+def _ensure_writer(guard):
+    global _WRITER_STARTED
+    with _WRITER_LOCK:
+        if not _WRITER_STARTED:
+            threading.Thread(target=_writer, args=(guard,),
+                             daemon=True).start()
+            _WRITER_STARTED = True
+
+
+def main(guard=None):
+    """guard が渡されたら取得はロック外、書き込みはキュー経由で guard 内。
+    commit/push が何分かかっても取得の60秒刻みは止まらない。
+    guard なし(単体実行)は従来どおり同期で取得+書き込み。"""
+    events = load_events()
+    print(f"[kmonstar_tw] 启动 events={len(events)} 代理={'已启用' if _PROXY else '直连'}")
+    if not events:
+        return
+    snaps = [{"ev": ev, "ended": True} if ev.get("ended")
+             else fetch_event(ev) for ev in events]
+    if guard is None:
+        _write_cycle(snaps)
+    else:
+        _ensure_writer(guard)
+        if _WRITE_Q.qsize():
+            print(f"kmonstar_tw 書き込み待ち {_WRITE_Q.qsize()} 件(commit待ちでも取得は継続)")
+        _WRITE_Q.put(snaps)
 
 
 if __name__ == "__main__":
