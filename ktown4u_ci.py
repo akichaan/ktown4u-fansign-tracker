@@ -577,6 +577,7 @@ def commit_push():
     global _LAST_PUSH_OK, _KNOWN_REMOTE_SHA
     if NOCOMMIT:
         return
+    _commit_t0 = time.time()
     with _IO_LOCK:  # 防止抓取线程在 git rebase 重写工作区时写文件(commit側は優先ガード対象外)
         snap = pending.snapshot()        # 账上"还没推上去"的行
         _repair_git_state()
@@ -597,7 +598,7 @@ def commit_push():
             _remote_sha = _ls.stdout.split()[0]
         if _remote_sha is not None and _remote_sha == _KNOWN_REMOTE_SHA:
             print(f"[commit] remote unchanged, skip fetch/resync {time.time()-_t:.0f}s")
-        elif _ok(_git(["fetch", "--depth=1", "origin", "main"], timeout=180)):
+        elif _ok(_git(["fetch", "--depth=1", "origin", "main"], timeout=120)):
             _KNOWN_REMOTE_SHA = _remote_sha
             # origin/main が手元HEADの祖先なら遠端に新しい行はない -> 合流不要
             _anc = subprocess.run(["git", "merge-base", "--is-ancestor", "origin/main", "HEAD"],
@@ -624,7 +625,7 @@ def commit_push():
             if nfiles or nrows:
                 print(f"🩹 已补回断链期间的 {nrows} 行(来自 {nfiles} 个存档)")
         _t = time.time()
-        _pushed = _ok(_git(["push", "origin", "HEAD:main"], timeout=300))
+        _pushed = _ok(_git(["push", "origin", "HEAD:main"], timeout=180))
         print(f"[commit] push {time.time()-_t:.0f}s ok={_pushed}")
         if _pushed:
             _LAST_PUSH_OK = time.time()
@@ -636,6 +637,12 @@ def commit_push():
             # 推不上去就立刻存档,不等任务"临死"(临死时机不可靠,可能直接被 kill)
             print(f"⚠️ push 失败,账上 {pending.count()} 行未落地 -> 先存档,下轮继续重试 push")
             pending.flush_remote("push-failed")
+    _commit_sec = time.time() - _commit_t0
+    # 空白の原因切り分け用: commit が長かったのか、リレー/起動が遅かったのかを
+    # ログで判別できるようにする。読める店の取得はキュー化済みで止まらない。
+    print(f"[commit] total {_commit_sec:.0f}s"
+          + (" ⚠️ long commit (collection of readable shops continues via queue)"
+             if _commit_sec > 120 else ""))
 
 
 _DISCOVERED = []
@@ -717,8 +724,7 @@ def _starriver_thread():
     while not _STOP:
         t0 = time.time()
         try:
-            with _io_guard():    # 与 commit_push 互斥
-                starriver_ci.main()   # 写 track_starriver_*.csv + starriver_index.json
+            starriver_ci.main(guard=_io_guard)   # 取得ロック外+書き込みキュー(gap-fix)
         except Exception as e:
             print("starriver 抓取出错:", e)
         while not _STOP and time.time() - t0 < STARRIVER_EVERY:
@@ -829,8 +835,9 @@ def _knpops_thread():
     while not _STOP:
         t0 = time.time()
         try:
-            with _io_guard():    # 与 commit_push 互斥
-                knpops_ci.main()   # 写 track_knpops_*.csv + knpops_index.json
+            # 取得はロック外、書き込みだけキュー経由で _io_guard 内。
+            # commit/push が長引いても取得の刻みが止まらない(gap-fix)。
+            knpops_ci.main(guard=_io_guard)
         except Exception as e:
             print("knpops 抓取出错:", e)
         while not _STOP and time.time() - t0 < KNOPS_EVERY:
@@ -843,8 +850,7 @@ def _kmonstar_tw_thread():
     while not _STOP:
         t0 = time.time()
         try:
-            with _io_guard():    # 与 commit_push 互斥
-                kmonstar_tw_ci.main()   # 写 track_kmonstar_tw_*.csv + kmonstar_tw_index.json
+            kmonstar_tw_ci.main(guard=_io_guard)   # 取得ロック外+書き込みキュー(gap-fix)
         except Exception as e:
             print("kmonstar_tw 抓取出错:", e)
         while not _STOP and time.time() - t0 < KMONSTAR_TW_EVERY:
@@ -925,6 +931,11 @@ def main():
     # 看门狗最先起,覆盖启动发现阶段。(反复断更的真因是 git 数据冲突卡住推送,见 commit_push / _watchdog)
     threading.Thread(target=_watchdog, daemon=True).start()
     _setup_union_merge()
+    # 読める店(knpops/StarRiver/kmonstar台湾+koreepop)は発見・index更新より
+    # 先に開始する。リレー直後の checkout+発見が遅くても締切直前の刻みを守る。
+    threading.Thread(target=_starriver_thread, daemon=True).start()
+    threading.Thread(target=_knpops_thread, daemon=True).start()
+    threading.Thread(target=_kmonstar_tw_thread, daemon=True).start()
     tracked = refresh_discovery_and_index()
     _LAST_PROGRESS = time.time()   # 启动发现可能慢,完成后立即打点
     print("本段追踪:", tracked)
@@ -937,7 +948,6 @@ def main():
     ft.start()
     threading.Thread(target=_goods_thread, daemon=True).start()  # k4 应募/showcase 独立快抓
     threading.Thread(target=_applemusic_thread, daemon=True).start()  # applemusic 独立抓取
-    threading.Thread(target=_starriver_thread, daemon=True).start()  # starriver 独立抓取
     threading.Thread(target=_musicart_thread, daemon=True).start()  # musicart 独立抓取
     threading.Thread(target=_yizhiyu_thread, daemon=True).start()  # yizhiyu 独立抓取
     threading.Thread(target=_novera_thread, daemon=True).start()  # novera 独立抓取
@@ -945,8 +955,6 @@ def main():
     threading.Thread(target=_kpopnara_thread, daemon=True).start()  # kpopnara 独立抓取
     threading.Thread(target=_beatroad_thread, daemon=True).start()  # beatroad 独立抓取
     threading.Thread(target=_musicplant_thread, daemon=True).start()  # musicplant 独立抓取
-    threading.Thread(target=_knpops_thread, daemon=True).start()  # knpops 独立抓取
-    threading.Thread(target=_kmonstar_tw_thread, daemon=True).start()  # kmonstar台湾版 独立抓取
     threading.Thread(target=_yizhiyu_rank_thread, daemon=True).start()  # yizhiyu专题销量順位 独立抓取
     threading.Thread(target=_musicndrama_thread, daemon=True).start()  # musicndrama 独立
     threading.Thread(target=_commit_thread, daemon=True).start()  # commit/push 独立
