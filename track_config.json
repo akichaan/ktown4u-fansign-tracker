@@ -583,7 +583,25 @@
  },
  "weidian": {
   "_note": "Weidian(微店)销量型优先:店铺前台 thor API(ares/shop.getItemsInShop)で buyNum(累计销量)と itemSkuList[].sold(SKU别销量)を直接取得。商品が店铺リストに無い(下架済み等)場合は detail/getItemInfo の库存で cap 推定にフォールバック(その場合のみ data/weidian_state.json を使用)。splitBySku=false で商品级 buyNum の1行のみ。shopId は店铺 URL shop<数字> の数字、itemId は商品页 URL の itemID。",
-  "events": []
+  "events": [
+   {
+    "id": "weidian_and2ble_goodnight_1227",
+    "name": "AND2BLE CountingStars GOOD NIGHT CALL videocall (weidian)",
+    "end": "2026-12-21 22:59",
+    "products": [
+     {
+      "label": "mainland",
+      "shopId": "1618524925",
+      "itemId": "7934451900"
+     },
+     {
+      "label": "korea",
+      "shopId": "1618524925",
+      "itemId": "7934327482"
+     }
+    ]
+   }
+  ]
  },
  "kpopnara": {
   "_note": "KPOP NARA(shop.kpopnara.com, Shopify)库存型:商品页 HTML 内の在库アプリ(Restock Rocket)埋め込み variantsInventoryQuantity{variantId: 数量 or null}を追跡。null のバリアントはスキップ。sales = cap(variantId别の最大库存) − 当前库存。メンバー別バリアントは無く、既定は全バリアント合算の商品1行。products[].variants に {id, label} を書くとバリアント別行に分けられる。handle は商品 URL /products/ の後ろの部分。",
