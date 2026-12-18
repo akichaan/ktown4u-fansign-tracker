@@ -1,0 +1,20 @@
+{
+ "updatedAt": "2026-12-18T10:36:09+00:00",
+ "platform": {
+  "id": "musicart",
+  "name": "MusicArt (musicart.kr)",
+  "supported": true,
+  "events": [
+   {
+    "eventNo": "musicart_oddyouth_1225",
+    "title": "ODD YOUTH MusicArt MEET&DIY&CALL (global)",
+    "platform": "musicart",
+    "status": "live",
+    "tracked": true,
+    "total": 38,
+    "members": 4,
+    "hasSummary": false
+   }
+  ]
+ }
+}
