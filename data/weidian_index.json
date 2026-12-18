@@ -1,0 +1,20 @@
+{
+ "updatedAt": "2026-12-18T04:00:04+00:00",
+ "platform": {
+  "id": "weidian",
+  "name": "Weidian (微店)",
+  "supported": true,
+  "events": [
+   {
+    "eventNo": "weidian_and2ble_goodnight_1227",
+    "title": "AND2BLE CountingStars GOOD NIGHT CALL videocall (weidian)",
+    "platform": "weidian",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 2,
+    "hasSummary": false
+   }
+  ]
+ }
+}
