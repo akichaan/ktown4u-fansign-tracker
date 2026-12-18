@@ -102,11 +102,42 @@ def fetch_product(branduid):
     return title, int(ms.group(1)), unlimit
 
 
+GBASE = "https://en.musicart.kr"
+GHDRS = dict(HDRS, Referer=GBASE + "/")
+
+
+def fetch_global_product(pid):
+    """グローバル版(en.musicart.kr)商品页: 埋め込み JS の sell_count(累計販売数)を返す。
+    取れなければ None。"""
+    req = urllib.request.Request(f"{GBASE}/Product/Detail/view/pid/{pid}", headers=GHDRS)
+    last_err = None
+    for _ in range(3):
+        try:
+            with _OPENER.open(req, timeout=30) as r:
+                html = r.read().decode("utf-8", "ignore")
+            break
+        except Exception as e:
+            last_err = e
+            time.sleep(2)
+    else:
+        raise last_err
+    m = re.search(r'"sell_count"\s*:\s*(\d+)', html)
+    if not m:
+        return None
+    return int(m.group(1))
+
+
 def fetch_agg(ev, state):
     """契约函数:返回 {label: 估算已售(库存推定)}(取不到/无限库存的商品跳过)。"""
     products = ev.get("products", [])
 
     def _fetch(p):
+        if p.get("pid"):
+            try:
+                return p, ("", fetch_global_product(p["pid"]), False)
+            except Exception as e:
+                print(f"  musicart(global) {p.get('label')} 抓取失败: {e}")
+                return p, ("", None, False)
         try:
             return p, fetch_product(p["branduid"])
         except Exception as e:
@@ -117,6 +148,10 @@ def fetch_agg(ev, state):
     with ThreadPoolExecutor(max_workers=min(8, len(products) or 1)) as ex:
         for p, (_title, stock, unlimit) in ex.map(_fetch, products):
             if stock is None:
+                continue
+            if p.get("pid"):
+                member = p.get("label") or str(p["pid"])
+                out[member] = out.get(member, 0) + stock
                 continue
             if unlimit:
                 print(f"  musicart {p.get('label')}: sto_unlimit=Y(无限库存),跳过不追踪")
