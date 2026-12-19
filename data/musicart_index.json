@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19T16:32:04+00:00",
+ "updatedAt": "2026-12-19T16:32:59+00:00",
  "platform": {
   "id": "musicart",
   "name": "MusicArt (musicart.kr)",
@@ -11,8 +11,8 @@
     "platform": "musicart",
     "status": "live",
     "tracked": true,
-    "total": 38,
-    "members": 4,
+    "total": 0,
+    "members": 0,
     "hasSummary": false
    }
   ]
