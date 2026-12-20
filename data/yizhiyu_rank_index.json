@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T15:49:53+00:00",
+ "updatedAt": "2026-12-20T15:58:48+00:00",
  "platform": {
   "id": "yizhiyu_rank",
   "name": "Yizhiyu Rank (一直娱 专题销量順位・相対信号)",
@@ -11,7 +11,7 @@
     "platform": "yizhiyu_rank",
     "status": "live",
     "tracked": true,
-    "total": -92,
+    "total": -96,
     "members": 6,
     "hasSummary": false
    },
