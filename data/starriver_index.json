@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T16:17:03+00:00",
+ "updatedAt": "2026-12-20T16:22:27+00:00",
  "platform": {
   "id": "starriver",
   "name": "StarRiver (星河集美)",
@@ -63,56 +63,6 @@
     "tracked": true,
     "total": 533,
     "members": 8,
-    "hasSummary": false
-   },
-   {
-    "eventNo": "starriver_734351659354075137",
-    "title": "MODYSSEY-Mini Series 1 [2.Multitude: How We Bloom] Video Call Activity 17.0",
-    "platform": "starriver",
-    "status": "live",
-    "tracked": true,
-    "total": 18,
-    "members": 8,
-    "hasSummary": false
-   },
-   {
-    "eventNo": "starriver_734343476346662913",
-    "title": "(Group E) MODYSSEY-Mini Series 1 [2.Multitude: How We Bloom] Shanghai Offline Si",
-    "platform": "starriver",
-    "status": "live",
-    "tracked": true,
-    "total": 1,
-    "members": 8,
-    "hasSummary": false
-   },
-   {
-    "eventNo": "starriver_734343398722678785",
-    "title": "(Group D) MODYSSEY-Mini Series 1 [2.Multitude: How We Bloom] Shanghai Offline Si",
-    "platform": "starriver",
-    "status": "live",
-    "tracked": true,
-    "total": 0,
-    "members": 8,
-    "hasSummary": false
-   },
-   {
-    "eventNo": "starriver_734343289100349441",
-    "title": "(Group C) MODYSSEY-Mini Series 1 [2.Multitude: How We Bloom] Shanghai Offline Si",
-    "platform": "starriver",
-    "status": "live",
-    "tracked": true,
-    "total": 10,
-    "members": 2,
-    "hasSummary": false
-   },
-   {
-    "eventNo": "starriver_734343157646667777",
-    "title": "(Group A, Group B) MODYSSEY-Mini Series 1 [2.Multitude: How We Bloom] Shanghai O",
-    "platform": "starriver",
-    "status": "live",
-    "tracked": true,
-    "total": 235,
-    "members": 2,
     "hasSummary": false
    },
    {
