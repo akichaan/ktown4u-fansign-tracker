@@ -35,6 +35,7 @@ SHOP_LABELS = [
     ("track_kpopnara_", "KPOP NARA"),
     ("track_fanme_", "Fanme"),
     ("track_musicndrama_", "MusicNDrama"),
+    ("track_kmonstar_tw_", "kmonstar台湾"),
 ]
 
 
