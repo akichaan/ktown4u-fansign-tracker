@@ -233,9 +233,12 @@ def main(guard=None):
     events = load_events()
     print(f"[kmonstar_tw] 启动 events={len(events)} 代理={'已启用' if _PROXY else '直连'}")
     if not events:
-        return
+        return False
     snaps = [{"ev": ev, "ended": True} if ev.get("ended")
              else fetch_event(ev) for ev in events]
+    # 1件でも商品JSONが取れたら True。全滅(そのランの出口IPが店舗側に
+    # 拒否されている等)なら False を返し、呼び出し側の看门狗が早期接力する。
+    ok = any(s.get("agg") for s in snaps if not s.get("ended"))
     if guard is None:
         _write_cycle(snaps)
     else:
@@ -243,6 +246,7 @@ def main(guard=None):
         if _WRITE_Q.qsize():
             print(f"kmonstar_tw 書き込み待ち {_WRITE_Q.qsize()} 件(commit待ちでも取得は継続)")
         _WRITE_Q.put(snaps)
+    return ok
 
 
 if __name__ == "__main__":
