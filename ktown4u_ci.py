@@ -480,6 +480,11 @@ def dispatch_next():
 _LAST_PUSH_OK = time.time()   # 上次成功推送时间(看门狗用)
 _KNOWN_REMOTE_SHA = None      # 最後に確認した origin/main のSHA(変わってなければfetch/resync省略)
 PUSH_STALE_SEC = 600          # 超过这么久没推送成功 -> 视为"活着但推不上去",同样自愈
+_LAST_KM_OK = time.time()     # kmonstar_tw 最後に1件でも取得成功した時刻(看门狗用)
+_KM_ACTIVE = False            # kmonstarTw にライブ回(終了+2日以内)がある間だけ True
+KM_STALE_SEC = 720            # ライブ回があるのに 12 分間 kmonstar_tw が全滅 -> そのランの
+                              # 出口IPが店舗(Cyberbiz側)に拒否されている疑いが強いので、
+                              # 50分ランを乗り切らず早期に接力して新しいラン(=新しいIP)に替える
 
 
 def _watchdog():
@@ -497,6 +502,8 @@ def _watchdog():
             why = f"主循环 {int(stalled)}s 无进展"
         elif unpushed > PUSH_STALE_SEC and not NOCOMMIT:
             why = f"{int(unpushed)}s 没成功推送"
+        elif _KM_ACTIVE and not NOCOMMIT and time.time() - _LAST_KM_OK > KM_STALE_SEC:
+            why = f"kmonstar_tw {int(time.time() - _LAST_KM_OK)}s 无成功抓取(疑似本机出口IP被店铺拒绝)"
         if why:
             print(f"⚠️ 看门狗:{why},判定卡死 -> 存档未推送的行 -> 接力+强制退出")
             try:
@@ -844,13 +851,37 @@ def _knpops_thread():
             time.sleep(0.5)
 
 
+def _kmonstar_has_live(mod):
+    """kmonstarTw にライブ回(未終了かつ終了+2日の反映バッファ内)があるか。
+    全回が終わった期間は商品自体が消えて全滅に見えるため、その間は全滅検知を切る。"""
+    try:
+        now = datetime.now(BJ).replace(tzinfo=None)
+        for ev in mod.load_events():
+            if ev.get("ended"):
+                continue
+            end = ev.get("end")
+            if not end:
+                return True
+            try:
+                if datetime.strptime(end, "%Y-%m-%d %H:%M") + timedelta(days=2) >= now:
+                    return True
+            except ValueError:
+                return True
+        return False
+    except Exception:
+        return False
+
+
 def _kmonstar_tw_thread():
     """kmonstar台湾版 独立线程:每 KMONSTAR_TW_EVERY 秒抓一次(销量型,默认60秒)。"""
     import kmonstar_tw_ci
+    global _LAST_KM_OK, _KM_ACTIVE
     while not _STOP:
         t0 = time.time()
         try:
-            kmonstar_tw_ci.main(guard=_io_guard)   # 取得ロック外+書き込みキュー(gap-fix)
+            if kmonstar_tw_ci.main(guard=_io_guard):   # 取得ロック外+書き込みキュー(gap-fix)
+                _LAST_KM_OK = time.time()
+            _KM_ACTIVE = _kmonstar_has_live(kmonstar_tw_ci)
         except Exception as e:
             print("kmonstar_tw 抓取出错:", e)
         while not _STOP and time.time() - t0 < KMONSTAR_TW_EVERY:
