@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T06:02:12+00:00",
+ "updatedAt": "2026-12-21T06:03:25+00:00",
  "platform": {
   "id": "starriver",
   "name": "StarRiver (星河集美)",
@@ -72,7 +72,7 @@
     "status": "live",
     "tracked": true,
     "total": 0,
-    "members": 0,
+    "members": 2,
     "hasSummary": false
    },
    {
@@ -82,7 +82,7 @@
     "status": "live",
     "tracked": true,
     "total": 0,
-    "members": 0,
+    "members": 2,
     "hasSummary": false
    },
    {
@@ -92,7 +92,7 @@
     "status": "live",
     "tracked": true,
     "total": 0,
-    "members": 0,
+    "members": 2,
     "hasSummary": false
    },
    {
@@ -102,7 +102,7 @@
     "status": "live",
     "tracked": true,
     "total": 0,
-    "members": 0,
+    "members": 2,
     "hasSummary": false
    },
    {
