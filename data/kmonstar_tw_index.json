@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T08:12:29+00:00",
+ "updatedAt": "2026-12-21T08:24:10+00:00",
  "platform": {
   "id": "kmonstar_tw",
   "name": "K-MONSTAR TW (kmonstar.com.tw)",
@@ -21,8 +21,8 @@
     "platform": "kmonstar_tw",
     "status": "live",
     "tracked": true,
-    "total": 0,
-    "members": 0,
+    "total": 124,
+    "members": 1,
     "hasSummary": false
    },
    {
@@ -31,8 +31,8 @@
     "platform": "kmonstar_tw",
     "status": "live",
     "tracked": true,
-    "total": 0,
-    "members": 0,
+    "total": 66,
+    "members": 7,
     "hasSummary": false
    },
    {
@@ -41,8 +41,8 @@
     "platform": "kmonstar_tw",
     "status": "live",
     "tracked": true,
-    "total": 0,
-    "members": 0,
+    "total": 16,
+    "members": 1,
     "hasSummary": false
    },
    {
@@ -61,8 +61,38 @@
     "platform": "kmonstar_tw",
     "status": "live",
     "tracked": true,
-    "total": 0,
-    "members": 0,
+    "total": 8,
+    "members": 1,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "kmonstar_tw_nmixx_taipei_fansign_0117",
+    "title": "NMIXX [Strange Muse] 台北 対面サイン会 1/17 kmonstar台湾版",
+    "platform": "kmonstar_tw",
+    "status": "live",
+    "tracked": true,
+    "total": 16,
+    "members": 1,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "kmonstar_tw_nmixx_taipei_fansign11_0117",
+    "title": "NMIXX [Strange Muse] 台北 1:1対面サイン会 1/17 kmonstar台湾版",
+    "platform": "kmonstar_tw",
+    "status": "live",
+    "tracked": true,
+    "total": 3,
+    "members": 6,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "kmonstar_tw_nmixx_taipei_polaroid11_0117",
+    "title": "NMIXX [Strange Muse] 台北 1:1ポラロイド 1/17 kmonstar台湾版",
+    "platform": "kmonstar_tw",
+    "status": "live",
+    "tracked": true,
+    "total": 12,
+    "members": 6,
     "hasSummary": false
    }
   ]
