@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T06:24:56+00:00",
+ "updatedAt": "2026-12-22T06:52:11+00:00",
  "platform": {
   "id": "kmonstar_tw",
   "name": "K-MONSTAR TW (kmonstar.com.tw)",
@@ -71,7 +71,7 @@
     "platform": "kmonstar_tw",
     "status": "live",
     "tracked": true,
-    "total": 143,
+    "total": 144,
     "members": 1,
     "hasSummary": false
    },
@@ -81,7 +81,7 @@
     "platform": "kmonstar_tw",
     "status": "live",
     "tracked": true,
-    "total": 237,
+    "total": 238,
     "members": 6,
     "hasSummary": false
    },
@@ -91,8 +91,38 @@
     "platform": "kmonstar_tw",
     "status": "live",
     "tracked": true,
-    "total": 72,
+    "total": 73,
     "members": 6,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "kmonstar_tw_ourbirthday_taipei_fansign_0103",
+    "title": "OURBIRTHDAY 台北 対面サイン会 1/3 kmonstar台湾版",
+    "platform": "kmonstar_tw",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "kmonstar_tw_ourbirthday_taipei_polaroid11_0103",
+    "title": "OURBIRTHDAY 台北 1:1ポラロイド 1/3 kmonstar台湾版",
+    "platform": "kmonstar_tw",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 7,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "kmonstar_tw_ourbirthday_taipei_deco11_0103",
+    "title": "OURBIRTHDAY 台北 1:1フォトカードデコ 1/3 kmonstar台湾版",
+    "platform": "kmonstar_tw",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 7,
     "hasSummary": false
    }
   ]
