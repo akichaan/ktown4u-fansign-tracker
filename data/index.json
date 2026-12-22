@@ -14,17 +14,6 @@
      "hasSummary": false,
      "total": 0,
      "members": 2
-    },
-    {
-     "eventNo": "44703668",
-     "title": "ONEWE",
-     "description": "On / Off-line Sign Event",
-     "start": "2026-12-14 12:00:00.0",
-     "end": "2026-12-21 00:00:00.0",
-     "autofound": true,
-     "status": "ended",
-     "tracked": false,
-     "hasSummary": false
     }
    ]
   },
