@@ -424,6 +424,21 @@
      }
     ],
     "end": "2026-12-14 23:59"
+   },
+   {
+    "id": "starriver_wendy_gleamhour_videocall",
+    "name": "WENDY - Mini Series 4 [Gleam Hour] Video Call Activity",
+    "products": [
+     {
+      "goodsId": "736156738264543232",
+      "label": "WENDY (Korea Address)"
+     },
+     {
+      "goodsId": "736156402837663744",
+      "label": "WENDY (Mainland Address)"
+     }
+    ],
+    "end": "2026-12-25 23:59"
    }
   ]
  },
