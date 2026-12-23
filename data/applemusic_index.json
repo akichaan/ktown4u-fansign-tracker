@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T05:27:48+00:00",
+ "updatedAt": "2026-12-23T05:30:14+00:00",
  "platform": {
   "id": "applemusic",
   "name": "Apple Music (en.applemusic.co.kr)",
@@ -153,6 +153,26 @@
     "tracked": true,
     "total": 0,
     "members": 0,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "applemusic_kiiikiii_1227_offline",
+    "title": "[12/27 대면 팬사인회] KiiiKiii (키키) - EP [WhyKiiiKiii]",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "applemusic_kiiikiii_1227_videocall",
+    "title": "[12/27 영상통화] KiiiKiii (키키) - EP [WhyKiiiKiii]",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 5,
     "hasSummary": false
    }
   ]
