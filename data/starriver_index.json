@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T02:20:46+00:00",
+ "updatedAt": "2026-12-23T02:22:02+00:00",
  "platform": {
   "id": "starriver",
   "name": "StarRiver (星河集美)",
@@ -108,6 +108,16 @@
    {
     "eventNo": "starriver_735886626055819265",
     "title": "OURBIRTHDAY (OBD) -Single Series 1 [Our Birthday](Group) Video Call Activity 10.",
+    "platform": "starriver",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 0,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "starriver_736165384130179073",
+    "title": "oftheblue - [out of the blue](group) video call activity",
     "platform": "starriver",
     "status": "live",
     "tracked": true,
