@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T03:06:27+00:00",
+ "updatedAt": "2026-12-23T03:12:26+00:00",
  "platform": {
   "id": "starriver",
   "name": "StarRiver (星河集美)",
@@ -63,6 +63,16 @@
     "tracked": true,
     "total": 533,
     "members": 8,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "starriver_wendy_gleamhour_videocall",
+    "title": "WENDY - Mini Series 4 [Gleam Hour] Video Call Activity",
+    "platform": "starriver",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 2,
     "hasSummary": false
    },
    {
