@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T06:09:35+00:00",
+ "updatedAt": "2026-12-23T06:18:01+00:00",
  "platform": {
   "id": "starriver",
   "name": "StarRiver (星河集美)",
@@ -86,23 +86,13 @@
     "hasSummary": false
    },
    {
-    "eventNo": "starriver_735886626055819265",
-    "title": "OURBIRTHDAY (OBD) -Single Series 1 [Our Birthday](Group) Video Call Activity 10.",
-    "platform": "starriver",
-    "status": "live",
-    "tracked": true,
-    "total": 0,
-    "members": 2,
-    "hasSummary": false
-   },
-   {
     "eventNo": "starriver_735448520517267456",
     "title": "(Group D) MODYSSEY-Mini Series 1 [2.Multitude: How We Bloom] Guangzhou Off-Line ",
     "platform": "starriver",
     "status": "live",
     "tracked": true,
     "total": 0,
-    "members": 0,
+    "members": 2,
     "hasSummary": false
    },
    {
@@ -112,7 +102,7 @@
     "status": "live",
     "tracked": true,
     "total": 0,
-    "members": 0,
+    "members": 2,
     "hasSummary": false
    },
    {
@@ -122,7 +112,17 @@
     "status": "live",
     "tracked": true,
     "total": 0,
-    "members": 0,
+    "members": 2,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "starriver_735886626055819265",
+    "title": "OURBIRTHDAY (OBD) -Single Series 1 [Our Birthday](Group) Video Call Activity 10.",
+    "platform": "starriver",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 2,
     "hasSummary": false
    },
    {
