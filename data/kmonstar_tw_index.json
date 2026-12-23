@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T06:04:37+00:00",
+ "updatedAt": "2026-12-23T06:16:24+00:00",
  "platform": {
   "id": "kmonstar_tw",
   "name": "K-MONSTAR TW (kmonstar.com.tw)",
@@ -123,6 +123,16 @@
     "tracked": true,
     "total": 2,
     "members": 7,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "kmonstar_tw_evnne_taipei_deco11_0110",
+    "title": "EVNNE [on: our noise] 台北 1:1フォトカードデコ 1/10 kmonstar台湾版",
+    "platform": "kmonstar_tw",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 5,
     "hasSummary": false
    }
   ]
