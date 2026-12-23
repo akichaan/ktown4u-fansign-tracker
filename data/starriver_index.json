@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T16:09:37+00:00",
+ "updatedAt": "2026-12-23T16:14:57+00:00",
  "platform": {
   "id": "starriver",
   "name": "StarRiver (星河集美)",
@@ -73,16 +73,6 @@
     "tracked": true,
     "total": 0,
     "members": 2,
-    "hasSummary": false
-   },
-   {
-    "eventNo": "starriver_734354259340210177",
-    "title": "MODYSSEY-Mini Series 1 [2.Multitude: How We Bloom] Video Call Activity 18.0",
-    "platform": "starriver",
-    "status": "live",
-    "tracked": true,
-    "total": 19,
-    "members": 8,
     "hasSummary": false
    },
    {
