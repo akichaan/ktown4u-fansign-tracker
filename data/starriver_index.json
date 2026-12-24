@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T03:11:41+00:00",
+ "updatedAt": "2026-12-24T03:16:42+00:00",
  "platform": {
   "id": "starriver",
   "name": "StarRiver (星河集美)",
@@ -116,6 +116,16 @@
     "hasSummary": false
    },
    {
+    "eventNo": "starriver_736165384130179073",
+    "title": "oftheblue - [out of the blue](group) video call activity",
+    "platform": "starriver",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 2,
+    "hasSummary": false
+   },
+   {
     "eventNo": "starriver_736246352576823296",
     "title": "MODYSSEY-Mini Series 1 [2.Multitude: How We Bloom](Member Individual) Video Call",
     "platform": "starriver",
@@ -128,16 +138,6 @@
    {
     "eventNo": "starriver_736236348348088320",
     "title": "WENDY-Mini Series 4 [Gleam Hour] Video Call Activity 2.0",
-    "platform": "starriver",
-    "status": "live",
-    "tracked": true,
-    "total": 0,
-    "members": 0,
-    "hasSummary": false
-   },
-   {
-    "eventNo": "starriver_736165384130179073",
-    "title": "oftheblue - [out of the blue](group) video call activity",
     "platform": "starriver",
     "status": "live",
     "tracked": true,
