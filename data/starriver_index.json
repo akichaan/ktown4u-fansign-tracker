@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T16:24:38+00:00",
+ "updatedAt": "2026-12-24T16:25:03+00:00",
  "platform": {
   "id": "starriver",
   "name": "StarRiver (星河集美)",
@@ -72,36 +72,6 @@
     "status": "live",
     "tracked": true,
     "total": 0,
-    "members": 2,
-    "hasSummary": false
-   },
-   {
-    "eventNo": "starriver_735448520517267456",
-    "title": "(Group D) MODYSSEY-Mini Series 1 [2.Multitude: How We Bloom] Guangzhou Off-Line ",
-    "platform": "starriver",
-    "status": "live",
-    "tracked": true,
-    "total": 7,
-    "members": 8,
-    "hasSummary": false
-   },
-   {
-    "eventNo": "starriver_735448507963715584",
-    "title": "(Group C) MODYSSEY-Mini Series 1 [2.Multitude: How We Bloom] Guangzhou Off-Line ",
-    "platform": "starriver",
-    "status": "live",
-    "tracked": true,
-    "total": 0,
-    "members": 2,
-    "hasSummary": false
-   },
-   {
-    "eventNo": "starriver_735448289172041729",
-    "title": "(Group A, Group B) MODYSSEY-Mini Series 1 [2.Multitude: How We Bloom] Guangzhou ",
-    "platform": "starriver",
-    "status": "live",
-    "tracked": true,
-    "total": 296,
     "members": 2,
     "hasSummary": false
    },
