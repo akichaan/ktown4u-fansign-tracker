@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T11:26:29+00:00",
+ "updatedAt": "2026-12-25T11:28:16+00:00",
  "platform": {
   "id": "applemusic",
   "name": "Apple Music (en.applemusic.co.kr)",
@@ -172,6 +172,26 @@
     "status": "live",
     "tracked": true,
     "total": 16,
+    "members": 5,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "applemusic_zb1_0128_offline",
+    "title": "[1/28 대면 팬사인회] ZEROBASEONE (제로베이스원) - The 7th Mini Album [Fine Control] (Tempo Ver.)",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "applemusic_zb1_0128_videocall",
+    "title": "[1/28 영상통화] ZEROBASEONE (제로베이스원) - The 7th Mini Album [Fine Control] (Tempo Ver.)",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
     "members": 5,
     "hasSummary": false
    }
