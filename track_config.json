@@ -358,6 +358,44 @@
           }
         ],
         "end": "2026-12-25 23:59"
+      },
+      {
+        "id": "applemusic_zb1_0128_offline",
+        "name": "[1/28 대면 팬사인회] ZEROBASEONE (제로베이스원) - The 7th Mini Album [Fine Control] (Tempo Ver.)",
+        "products": [
+          {
+            "pid": 126856,
+            "label": "ZB1 対面"
+          }
+        ],
+        "end": "2026-12-27 23:59"
+      },
+      {
+        "id": "applemusic_zb1_0128_videocall",
+        "name": "[1/28 영상통화] ZEROBASEONE (제로베이스원) - The 7th Mini Album [Fine Control] (Tempo Ver.)",
+        "products": [
+          {
+            "pid": 126853,
+            "label": "성한빈 영상통화"
+          },
+          {
+            "pid": 126850,
+            "label": "김지웅 영상통화"
+          },
+          {
+            "pid": 126847,
+            "label": "석매튜 영상통화"
+          },
+          {
+            "pid": 126844,
+            "label": "김태래 영상통화"
+          },
+          {
+            "pid": 126841,
+            "label": "박건욱 영상통화"
+          }
+        ],
+        "end": "2026-12-27 23:59"
       }
     ]
   },
