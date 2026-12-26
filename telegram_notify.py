@@ -1,27 +1,34 @@
 #!/usr/bin/env python3
-"""Telegram通知(本格版): data/track_*.csv の動き(delta!=0)をWebhookへ送る。
+"""Telegram通知(本格版): data/track_*.csv の動き(delta!=0)をTelegramへ送る。
 
 - 前回どこまで通知したかを telegram_state.json (リポジトリ直下。
   data/ の中だとトラッカー側のコミットで消されるため外に置く) に記録し、
   (前回時刻, 今回時刻] の動きだけを送る。重複なし・取りこぼしなし。
 - GitHubの定期実行が遅れたり飛んだりしても、次回実行でまとめて拾う。
 - 遡り上限は24時間(初回や長期停止時に古い動きを大量送信しないため)。
-- 環境変数 DISCORD_WEBHOOK_URL が未設定なら何もせず、状態も進めない。
+- 環境変数 TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID が未設定なら何もせず、状態も進めない。
 - 送信に失敗したら状態を進めない(次回再送)。
-- 状態ファイルのコミットはワークフロー側(discord-notify.yml)が行う。
+- 状態ファイルのコミットはワークフロー側(telegram-notify.yml)が行う。
+- 二重送信対策(2026-12-26追加): 通知の実行が2つ重なると、両方が古い状態を
+  読んで同じ内容を送ってしまう。起動時と送信直前に origin/main の最新の
+  状態を取り直し、別の実行が先に通知済みの分は送らないようにする。
 """
+
 import csv
 import glob
 import json
 import os
+import subprocess
 import sys
 import urllib.request
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
+
 STATE_PATH = "telegram_state.json"
 MAX_LOOKBACK = timedelta(hours=24)
 JST = timezone(timedelta(hours=9))
+
 
 SHOP_LABELS = [
     ("track_starriver_", "StarRiver"),
@@ -50,16 +57,42 @@ def label_for(path):
     return name[:-4].replace("_", " ")
 
 
+def _parse_state_text(text):
+    t = datetime.fromisoformat(json.loads(text)["notified_until"])
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=timezone.utc)
+    return t
+
+
 def load_state(now):
     """前回通知済み時刻を返す。無ければ直近35分だけ(初回)。"""
     try:
         with open(STATE_PATH, encoding="utf-8") as f:
-            t = datetime.fromisoformat(json.load(f)["notified_until"])
-        if t.tzinfo is None:
-            t = t.replace(tzinfo=timezone.utc)
+            t = _parse_state_text(f.read())
         return max(t, now - MAX_LOOKBACK)
     except Exception:
         return now - timedelta(minutes=35)
+
+
+def remote_state(now):
+    """origin/main にコミット済みの notified_until を返す。取れなければ None。
+
+    実行開始時点のチェックアウトは古いことがあるため、送信前に最新の
+    状態を取り直して二重送信を防ぐ。
+    """
+    try:
+        subprocess.run(
+            ["git", "fetch", "--depth=1", "origin", "main"],
+            check=True, timeout=60, capture_output=True,
+        )
+        out = subprocess.run(
+            ["git", "show", "FETCH_HEAD:" + STATE_PATH],
+            check=True, timeout=30, capture_output=True,
+        )
+        t = _parse_state_text(out.stdout.decode("utf-8"))
+        return max(t, now - MAX_LOOKBACK)
+    except Exception:
+        return None
 
 
 def save_state(now):
@@ -67,16 +100,7 @@ def save_state(now):
         json.dump({"notified_until": now.isoformat()}, f)
 
 
-def main():
-    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not token or not chat_id:
-        print("TELEGRAM secrets not set; skip")
-        return 0
-
-    now = datetime.now(timezone.utc)
-    since = load_state(now)
-
+def collect_lines(since, now):
     lines = []
     for path in sorted(glob.glob("data/track_*.csv")):
         per_member = defaultdict(lambda: [0, None])  # member -> [delta_sum, latest_sales]
@@ -105,6 +129,33 @@ def main():
             lines.append(
                 f"・{label_for(path)} / {member}: {sign}{dsum:g}（累計 {latest:g}）"
             )
+    return lines
+
+
+def main():
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        print("TELEGRAM secrets not set; skip")
+        return 0
+
+    now = datetime.now(timezone.utc)
+    since = load_state(now)
+
+    # 二重送信対策1: 起動時点でコミット済みの最新状態に合わせる
+    r = remote_state(now)
+    if r is not None and r > since:
+        since = r
+
+    lines = collect_lines(since, now)
+
+    if lines:
+        # 二重送信対策2: 送信直前にもう一度取り直し、先行した実行と
+        # 重なっていたら、その実行が通知済みの分を除いて組み直す
+        r2 = remote_state(now)
+        if r2 is not None and r2 > since:
+            since = r2
+            lines = collect_lines(since, now)
 
     if not lines:
         print("no movement; silent")
@@ -129,6 +180,7 @@ def main():
     except Exception as e:  # 送信失敗時は状態を進めず次回再送
         print(f"send failed: {e}")
         return 0
+
     save_state(now)
     return 0
 
