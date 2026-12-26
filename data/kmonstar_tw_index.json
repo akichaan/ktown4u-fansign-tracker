@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T15:11:22+00:00",
+ "updatedAt": "2026-12-26T15:15:11+00:00",
  "platform": {
   "id": "kmonstar_tw",
   "name": "K-MONSTAR TW (kmonstar.com.tw)",
@@ -71,7 +71,7 @@
     "platform": "kmonstar_tw",
     "status": "live",
     "tracked": true,
-    "total": 2026,
+    "total": 2032,
     "members": 1,
     "hasSummary": false
    },
@@ -81,7 +81,7 @@
     "platform": "kmonstar_tw",
     "status": "live",
     "tracked": true,
-    "total": 854,
+    "total": 1008,
     "members": 6,
     "hasSummary": false
    },
@@ -91,7 +91,7 @@
     "platform": "kmonstar_tw",
     "status": "live",
     "tracked": true,
-    "total": 1392,
+    "total": 1582,
     "members": 6,
     "hasSummary": false
    },
