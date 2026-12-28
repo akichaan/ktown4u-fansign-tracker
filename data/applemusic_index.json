@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-28T03:07:55+00:00",
+ "updatedAt": "2026-12-28T03:14:16+00:00",
  "platform": {
   "id": "applemusic",
   "name": "Apple Music (en.applemusic.co.kr)",
@@ -193,6 +193,26 @@
     "tracked": true,
     "total": 0,
     "members": 0,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "applemusic_cutiestreet_0117_videocall",
+    "title": "[1/17 영상통화] CUTIE STREET - 1st Single [두근뚜근?] PHOTOBOOK ver.",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 8,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "applemusic_cutiestreet_0117_offline",
+    "title": "[1/17 대면 팬사인회] CUTIE STREET - 1st Single [두근뚜근?] PHOTOBOOK ver.",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
     "hasSummary": false
    }
   ]
