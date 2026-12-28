@@ -396,6 +396,56 @@
           }
         ],
         "end": "2026-12-27 23:59"
+      },
+      {
+        "id": "applemusic_cutiestreet_0117_videocall",
+        "name": "[1/17 영상통화] CUTIE STREET - 1st Single [두근뚜근?] PHOTOBOOK ver.",
+        "products": [
+          {
+            "pid": 126952,
+            "label": "후루사와 리사 영상통화"
+          },
+          {
+            "pid": 126943,
+            "label": "사노 아이카 영상통화"
+          },
+          {
+            "pid": 126946,
+            "label": "이타쿠라 카나 영상통화"
+          },
+          {
+            "pid": 126937,
+            "label": "마스다 아야노 영상통화"
+          },
+          {
+            "pid": 126949,
+            "label": "카와모토 에미루 영상통화"
+          },
+          {
+            "pid": 126955,
+            "label": "우메다 미유 영상통화"
+          },
+          {
+            "pid": 126958,
+            "label": "마나베 나기사 영상통화"
+          },
+          {
+            "pid": 126940,
+            "label": "사쿠라바 하루카 영상통화"
+          }
+        ],
+        "end": "2027-01-09 23:59"
+      },
+      {
+        "id": "applemusic_cutiestreet_0117_offline",
+        "name": "[1/17 대면 팬사인회] CUTIE STREET - 1st Single [두근뚜근?] PHOTOBOOK ver.",
+        "products": [
+          {
+            "pid": 126934,
+            "label": "대면 팬사인회"
+          }
+        ],
+        "end": "2027-01-09 23:59"
       }
     ]
   },
