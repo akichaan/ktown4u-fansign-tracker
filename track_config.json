@@ -446,6 +446,28 @@
           }
         ],
         "end": "2027-01-09 23:59"
+      },
+      {
+        "id": "applemusic_oftheblue_0117_offline",
+        "name": "[2027년1월17일 대면 팬사인회] oftheblue - out of the blue",
+        "products": [
+          {
+            "pid": 126880,
+            "label": "대면 팬사인회"
+          }
+        ],
+        "end": "2026-12-30 23:59"
+      },
+      {
+        "id": "applemusic_oftheblue_0117_groupvc",
+        "name": "[2027년1월17일 단체 영상통화] oftheblue - out of the blue",
+        "products": [
+          {
+            "pid": 126877,
+            "label": "단체 영상통화"
+          }
+        ],
+        "end": "2026-12-30 23:59"
       }
     ]
   },
