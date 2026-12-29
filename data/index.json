@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-29T04:00:14+00:00",
+ "updatedAt": "2026-12-29T04:01:45+00:00",
  "platforms": [
   {
    "id": "ktown4u",
@@ -14,6 +14,17 @@
      "hasSummary": false,
      "total": 0,
      "members": 2
+    },
+    {
+     "eventNo": "44750768",
+     "title": "SUPER JUNIOR D&E",
+     "description": "Sign Event & Special Photo Event",
+     "start": "2026-12-29 13:00:00.0",
+     "end": "2027-01-01 00:00:00.0",
+     "autofound": true,
+     "status": "upcoming",
+     "tracked": false,
+     "hasSummary": false
     }
    ]
   },
