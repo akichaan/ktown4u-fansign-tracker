@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T19:59:00+00:00",
+ "updatedAt": "2026-12-30T20:01:32+00:00",
  "platform": {
   "id": "applemusic",
   "name": "Apple Music (en.applemusic.co.kr)",
@@ -201,7 +201,7 @@
     "platform": "applemusic",
     "status": "live",
     "tracked": true,
-    "total": 0,
+    "total": 5,
     "members": 8,
     "hasSummary": false
    },
@@ -211,7 +211,7 @@
     "platform": "applemusic",
     "status": "live",
     "tracked": true,
-    "total": 0,
+    "total": 8,
     "members": 1,
     "hasSummary": false
    },
