@@ -1092,6 +1092,34 @@
       }
     ]
   },
+  "my1pickEvery": 60,
+  "my1pick": {
+    "_note": "my1pick Shop(shop.my1pick.com、Next.js)库存型:商品ページ埋め込みJSONのオプション(メンバー)別 stock を追跡。イベント商品は初期在庫999で売れた分だけ減る前提で sales = max(0, initialStock - stock)。商品レベルの合計 stock とも突合する。在庫が販売連動かは回ごとに要確認(999がダミー上限で減らない回の可能性)。",
+    "events": [
+      {
+        "id": "my1pick_yuhz_b_0106",
+        "name": "YUHZ [B] 1:1ポラ/DIY/ヨントン 1/6 my1pick",
+        "products": [
+          {
+            "productId": 542,
+            "label": "YUHZ 1:1ポラ",
+            "initialStock": 999
+          },
+          {
+            "productId": 543,
+            "label": "YUHZ 1:1 DIY",
+            "initialStock": 999
+          },
+          {
+            "productId": 544,
+            "label": "YUHZ 1:1ヨントン",
+            "initialStock": 999
+          }
+        ],
+        "end": "2027-01-01 23:59"
+      }
+    ]
+  },
   "yizhiyuRankEvery": 300,
   "yizhiyuRank": {
     "_note": "一直娱专题销量順位(相対信号)。実数はsales_secretでマスクされ読めないため、专题内順位のみ記録。sales=-rank。",
