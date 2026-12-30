@@ -1,0 +1,20 @@
+{
+ "updatedAt": "2026-12-30T09:56:29+00:00",
+ "platform": {
+  "id": "my1pick",
+  "name": "my1pick Shop (shop.my1pick.com)",
+  "supported": true,
+  "events": [
+   {
+    "eventNo": "my1pick_yuhz_b_0106",
+    "title": "YUHZ [B] 1:1ポラ/DIY/ヨントン 1/6 my1pick",
+    "platform": "my1pick",
+    "status": "live",
+    "tracked": true,
+    "total": 5,
+    "members": 21,
+    "hasSummary": false
+   }
+  ]
+ }
+}
