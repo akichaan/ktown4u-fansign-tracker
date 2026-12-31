@@ -1,0 +1,20 @@
+{
+ "updatedAt": "2026-12-31T08:42:35+00:00",
+ "platform": {
+  "id": "novera",
+  "name": "NOVERA (shop.novera.town)",
+  "supported": true,
+  "events": [
+   {
+    "eventNo": "novera_dkb_0109",
+    "title": "DKB MEET & GAME & DIY 1/9 NOVERA",
+    "platform": "novera",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 3,
+    "hasSummary": false
+   }
+  ]
+ }
+}
