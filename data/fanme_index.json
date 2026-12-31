@@ -1,20 +1,19 @@
 {
- "updatedAt": "2026-12-10T06:21:29+00:00",
+ "updatedAt": "2026-12-31T14:16:46+00:00",
  "platform": {
   "id": "fanme",
   "name": "fanme (fanmeofficial)",
   "supported": true,
   "events": [
    {
-    "eventNo": "fanme_exo_reverxe_0717",
-    "title": "EXO REVERXE 应募 (7/17)",
+    "eventNo": "fanme_idle_macau_0126",
+    "title": "[1/26 澳門線下簽名會] i-dle - 9th Mini Album [We made] POCA Ver.",
     "platform": "fanme",
-    "status": "ended",
-    "tracked": false,
-    "total": 21452,
-    "members": 11,
-    "hasSummary": false,
-    "end": "2026-07-01 00:00"
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 0,
+    "hasSummary": false
    }
   ]
  }
