@@ -608,6 +608,10 @@ def commit_push():
             print(f"[commit] remote unchanged, skip fetch/resync {time.time()-_t:.0f}s")
         elif _ok(_git(["fetch", "--depth=1", "origin", "main"], timeout=120)):
             _KNOWN_REMOTE_SHA = _remote_sha
+            # 設定ファイルだけは作業ツリーにも反映する: 各モジュールは作業ツリーの
+            # track_config.json を毎サイクル読むため、index だけ遠端に揃えても
+            # 実行中に追加された新規回がそのランの間ずっと拾えない。
+            _git(["checkout", "origin/main", "--", "track_config.json"], timeout=30)
             # origin/main が手元HEADの祖先なら遠端に新しい行はない -> 合流不要
             _anc = subprocess.run(["git", "merge-base", "--is-ancestor", "origin/main", "HEAD"],
                                   capture_output=True).returncode == 0
