@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T13:08:56+00:00",
+ "updatedAt": "2026-12-31T13:15:36+00:00",
  "platform": {
   "id": "applemusic",
   "name": "Apple Music (en.applemusic.co.kr)",
@@ -233,6 +233,16 @@
     "tracked": true,
     "total": 0,
     "members": 0,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "applemusic_nctwish_0110_videocall",
+    "title": "[1/10 영상통화] NCT WISH (엔시티 위시) - 미니 4집 [I SPY] (Disc Pack Ver.)",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 6,
     "hasSummary": false
    }
   ]
