@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T12:58:34+00:00",
+ "updatedAt": "2026-12-31T12:59:59+00:00",
  "platform": {
   "id": "novera",
   "name": "NOVERA (shop.novera.town)",
@@ -11,8 +11,8 @@
     "platform": "novera",
     "status": "live",
     "tracked": true,
-    "total": 0,
-    "members": 7,
+    "total": 9,
+    "members": 6,
     "hasSummary": false
    }
   ]
