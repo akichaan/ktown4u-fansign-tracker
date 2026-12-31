@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T10:15:37+00:00",
+ "updatedAt": "2026-12-31T10:20:35+00:00",
  "platform": {
   "id": "my1pick",
   "name": "my1pick Shop (shop.my1pick.com)",
@@ -11,7 +11,7 @@
     "platform": "my1pick",
     "status": "live",
     "tracked": true,
-    "total": 10,
+    "total": 15,
     "members": 21,
     "hasSummary": false
    }
