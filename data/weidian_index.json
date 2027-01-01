@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T06:42:42+00:00",
+ "updatedAt": "2027-01-01T06:44:20+00:00",
  "platform": {
   "id": "weidian",
   "name": "Weidian (微店)",
@@ -13,6 +13,36 @@
     "tracked": true,
     "total": 0,
     "members": 2,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "weidian_uspeer_hangzhou_offline_0116",
+    "title": "USPEER [BITE DISTRICT] 杭州线下签售会 1/16 対面+観覧 (weidian KONE)",
+    "platform": "weidian",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "weidian_uspeer_hangzhou_videocall_0116",
+    "title": "USPEER [BITE DISTRICT] 杭州 1/16 线上影通 ヨントン (weidian KONE)",
+    "platform": "weidian",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 6,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "weidian_uspeer_hangzhou_diy_0116",
+    "title": "USPEER [BITE DISTRICT] 杭州 1/16 爱心镜DIY (weidian KONE)",
+    "platform": "weidian",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 6,
     "hasSummary": false
    }
   ]
