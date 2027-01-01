@@ -829,6 +829,42 @@
       "itemId": "7934327482"
      }
     ]
+   },
+   {
+    "id": "weidian_uspeer_hangzhou_offline_0116",
+    "name": "USPEER [BITE DISTRICT] 杭州线下签售会 1/16 対面+観覧 (weidian KONE)",
+    "end": "2027-01-06 23:59",
+    "products": [
+     {
+      "label": "offline",
+      "shopId": "1683002495",
+      "itemId": "7943605374"
+     }
+    ]
+   },
+   {
+    "id": "weidian_uspeer_hangzhou_videocall_0116",
+    "name": "USPEER [BITE DISTRICT] 杭州 1/16 线上影通 ヨントン (weidian KONE)",
+    "end": "2027-01-06 23:59",
+    "products": [
+     {
+      "label": "videocall",
+      "shopId": "1683002495",
+      "itemId": "7945113126"
+     }
+    ]
+   },
+   {
+    "id": "weidian_uspeer_hangzhou_diy_0116",
+    "name": "USPEER [BITE DISTRICT] 杭州 1/16 爱心镜DIY (weidian KONE)",
+    "end": "2027-01-06 23:59",
+    "products": [
+     {
+      "label": "diy",
+      "shopId": "1683002495",
+      "itemId": "7942094469"
+     }
+    ]
    }
   ]
  },
