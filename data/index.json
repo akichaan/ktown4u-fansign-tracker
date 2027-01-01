@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T23:58:57+00:00",
+ "updatedAt": "2027-01-01T00:00:20+00:00",
  "platforms": [
   {
    "id": "ktown4u",
@@ -22,7 +22,7 @@
      "start": "2026-12-29 13:00:00.0",
      "end": "2026-12-31 23:59:00.0",
      "autofound": true,
-     "status": "live",
+     "status": "ended",
      "tracked": false,
      "hasSummary": false
     }
