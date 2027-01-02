@@ -1,0 +1,20 @@
+{
+ "updatedAt": "2027-01-02T06:27:56+00:00",
+ "platform": {
+  "id": "iminitv",
+  "name": "iminitv (imini.tv)",
+  "supported": true,
+  "events": [
+   {
+    "eventNo": "iminitv_alldayproject_crash_groupvc3_0124",
+    "title": "[1/24 단체 영상통화] ALLDAY PROJECT - The 2nd EP [CRASH] 팬사인회 3.0 (iminitv)",
+    "platform": "iminitv",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 2,
+    "hasSummary": false
+   }
+  ]
+ }
+}
