@@ -1222,6 +1222,29 @@
    }
   ]
  },
+ "iminitvEvery": 60,
+ "iminitv": {
+  "_note": "iminitv(爱迷你, imini.tv)库存型:公開API POST /mallorder/api/specinfo.php(pro_id+username=店舗slug)の pro_stock(残在庫)を追跡。メンバー別規格がある商品は pro_spec の規格別 pro_stock のみを使う(商品レベル pro_stock はデフォルト規格の値)。sales = cap(初回取得値を初期値とする見た最大在庫) − 現在値。初期在庫が読めないため、販売開始前から追跡した回以外は sales は記録開始からの増分で絶対数ではない。end は CST(BJ)表記、end+2日で自動終了。",
+  "events": [
+   {
+    "id": "iminitv_alldayproject_crash_groupvc3_0124",
+    "name": "[1/24 단체 영상통화] ALLDAY PROJECT - The 2nd EP [CRASH] 팬사인회 3.0 (iminitv)",
+    "products": [
+     {
+      "proId": 60495085,
+      "username": "xingjunwenhua",
+      "label": "団体 (非大陸)"
+     },
+     {
+      "proId": 60495026,
+      "username": "xingjunwenhua",
+      "label": "団体 (大陸)"
+     }
+    ],
+    "end": "2027-01-04 23:59"
+   }
+  ]
+ },
  "yizhiyuRankEvery": 300,
  "yizhiyuRank": {
   "_note": "一直娱专题销量順位(相対信号)。実数はsales_secretでマスクされ読めないため、专题内順位のみ記録。sales=-rank。",
