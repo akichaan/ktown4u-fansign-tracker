@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T06:18:47+00:00",
+ "updatedAt": "2027-01-02T06:58:52+00:00",
  "platform": {
   "id": "musicplant",
   "name": "MusicPlant (musicplant.co)",
@@ -63,6 +63,26 @@
     "tracked": true,
     "total": 0,
     "members": 0,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "musicplant_kickflip_0111_offline",
+    "title": "[1/11 OFFLINE] KickFlip - Mini 5 [KICK OFF THE WALL Pt.1]",
+    "platform": "musicplant",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "musicplant_kickflip_0111_videocall",
+    "title": "[1/11 1:1 VIDEO CALL] KickFlip - Mini 5 [KICK OFF THE WALL Pt.1] (option)",
+    "platform": "musicplant",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
     "hasSummary": false
    }
   ]
