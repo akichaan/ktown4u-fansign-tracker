@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T10:23:44+00:00",
+ "updatedAt": "2027-01-02T10:33:17+00:00",
  "platform": {
   "id": "iminitv",
   "name": "iminitv (imini.tv)",
@@ -11,7 +11,7 @@
     "platform": "iminitv",
     "status": "live",
     "tracked": true,
-    "total": 0,
+    "total": 7,
     "members": 2,
     "hasSummary": false
    }
