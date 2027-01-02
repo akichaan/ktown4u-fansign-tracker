@@ -64,6 +64,7 @@ MUSICPLANT_EVERY = int(os.environ.get("MUSICPLANT_EVERY", CFG.get("musicplantEve
 KNOPS_EVERY = int(os.environ.get("KNOPS_EVERY", CFG.get("knpopsEvery", 60)))  # knpops 抓取间隔(秒,库存型)
 KMONSTAR_TW_EVERY = int(os.environ.get("KMONSTAR_TW_EVERY", CFG.get("kmonstarTwEvery", 60)))  # kmonstar台湾版 抓取间隔(秒,销量型)
 MY1PICK_EVERY = int(os.environ.get("MY1PICK_EVERY", CFG.get("my1pickEvery", 60)))  # my1pick 抓取间隔(秒,库存型)
+IMINITV_EVERY = int(os.environ.get("IMINITV_EVERY", CFG.get("iminitvEvery", 60)))  # iminitv 抓取间隔(秒,库存型)
 YIZHIYU_RANK_EVERY = int(os.environ.get("YIZHIYU_RANK_EVERY", CFG.get("yizhiyuRankEvery", 300)))  # yizhiyu专题销量順位 抓取间隔(秒,相対信号)
 GOODS_EVERY = int(os.environ.get("GOODS_EVERY", CFG.get("goodsEvery", 20)))   # k4应募/showcase 抓取间隔(秒)
 NOCOMMIT = os.environ.get("NOCOMMIT") == "1"
@@ -905,6 +906,18 @@ def _my1pick_thread():
         while not _STOP and time.time() - t0 < MY1PICK_EVERY:
             time.sleep(0.5)
 
+def _iminitv_thread():
+    """iminitv 独立线程:每 IMINITV_EVERY 秒抓一次(库存型,默认60秒)。"""
+    import iminitv_ci
+    while not _STOP:
+        t0 = time.time()
+        try:
+            iminitv_ci.main(guard=_io_guard)   # 取得ロック外+書き込みキュー(gap-fix)
+        except Exception as e:
+            print("iminitv 抓取出错:", e)
+        while not _STOP and time.time() - t0 < IMINITV_EVERY:
+            time.sleep(0.5)
+
 
 def _yizhiyu_rank_thread():
     """yizhiyu专题销量順位 独立线程:每 YIZHIYU_RANK_EVERY 秒抓一次(相対信号,默认300秒)。"""
@@ -986,6 +999,7 @@ def main():
     threading.Thread(target=_knpops_thread, daemon=True).start()
     threading.Thread(target=_kmonstar_tw_thread, daemon=True).start()
     threading.Thread(target=_my1pick_thread, daemon=True).start()
+    threading.Thread(target=_iminitv_thread, daemon=True).start()
     tracked = refresh_discovery_and_index()
     _LAST_PROGRESS = time.time()   # 启动发现可能慢,完成后立即打点
     print("本段追踪:", tracked)
